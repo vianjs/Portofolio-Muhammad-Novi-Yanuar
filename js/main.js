@@ -1,3 +1,65 @@
+// ══════════════════════════════════════════
+//  AUTH — Ganti PASSWORD di bawah ini
+// ══════════════════════════════════════════
+const ADMIN_PASSWORD = 'mny2026';   // <-- ganti password kamu di sini
+const AUTH_KEY       = 'mny_admin_auth';
+
+function isLoggedIn() {
+  return sessionStorage.getItem(AUTH_KEY) === 'true';
+}
+
+function showAdminUI() {
+  // Tampilkan semua tombol upload/ganti
+  document.querySelectorAll('.thumb-actions').forEach(el => {
+    el.style.display = 'flex';
+  });
+  // Tampilkan tombol login jadi logout
+  const btn = document.getElementById('admin-toggle-btn');
+  if (btn) {
+    btn.textContent = 'Logout Admin';
+    btn.style.background = 'rgba(36,72,85,.15)';
+  }
+}
+
+function hideAdminUI() {
+  document.querySelectorAll('.thumb-actions').forEach(el => {
+    el.style.display = 'none';
+  });
+  const btn = document.getElementById('admin-toggle-btn');
+  if (btn) {
+    btn.textContent = '🔒 Admin';
+    btn.style.background = '';
+  }
+}
+
+function toggleAdmin() {
+  if (isLoggedIn()) {
+    sessionStorage.removeItem(AUTH_KEY);
+    hideAdminUI();
+    return;
+  }
+  // Show login modal
+  document.getElementById('login-modal').classList.add('open');
+  setTimeout(() => document.getElementById('login-input').focus(), 100);
+}
+
+function submitLogin() {
+  const val = document.getElementById('login-input').value;
+  if (val === ADMIN_PASSWORD) {
+    sessionStorage.setItem(AUTH_KEY, 'true');
+    document.getElementById('login-modal').classList.remove('open');
+    document.getElementById('login-input').value = '';
+    document.getElementById('login-error').style.display = 'none';
+    showAdminUI();
+  } else {
+    const err = document.getElementById('login-error');
+    err.style.display = 'block';
+    document.getElementById('login-input').value = '';
+    document.getElementById('login-input').focus();
+    setTimeout(() => err.style.display = 'none', 2500);
+  }
+}
+
 // ── LIGHTBOX FUNCTIONS ──
   function openLightbox(src, caption) {
     const overlay = document.getElementById('lightbox');
@@ -63,6 +125,22 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.animate-in').forEach(el => io.observe(el));
+
+  // Auth init — hide upload buttons by default, show only if logged in
+  hideAdminUI();
+  if (isLoggedIn()) showAdminUI();
+
+  // Login form keyboard
+  document.getElementById('login-input')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitLogin();
+    if (e.key === 'Escape') {
+      document.getElementById('login-modal').classList.remove('open');
+      document.getElementById('login-input').value = '';
+    }
+  });
+  document.getElementById('login-modal')?.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
 
     // Hamburger menu
     const ham = document.getElementById('hamburger');

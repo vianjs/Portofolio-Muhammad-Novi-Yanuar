@@ -44,7 +44,7 @@
     <h1 class="hero-name">Muhammad<br>Novi <span class="accent">Yanuar</span></h1>
     <p class="hero-desc">Membangun pengalaman digital yang bersih, intuitif, dan bermakna melalui desain UI/UX dan web development modern.</p>
     <div class="hero-actions">
-      <a href="assets/CV Muhammad Novi Yanuar.pdf" target="_blank" target="_blank" class="btn-primary">
+      <a href="assets/CV_Muhammad_Novi_Yanuar.pdf" target="_blank" target="_blank" class="btn-primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         Download CV
       </a>
@@ -60,7 +60,7 @@
   </div>
   <div class="hero-right">
     <div class="profile-card" style="padding:0;overflow:hidden;">
-        <img src="assets/Foto Jas.jpeg" alt="Muhammad Novi Yanuar" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:28px;"/>
+        <img src="assets/foto.jpg" alt="Muhammad Novi Yanuar" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:28px;"/>
         <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(to top,rgba(36,72,85,0.95) 0%,transparent 100%);">
           <div class="available-badge" style="margin:0;">
             <span class="dot"></span>
@@ -528,5 +528,21 @@
   </div>
 </div>
   <script src="js/main.js"></script>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-btn" id="admin-toggle-btn" onclick="toggleAdmin()">🔒 Admin</button>
+
+<!-- LOGIN MODAL -->
+<div class="login-modal" id="login-modal">
+  <div class="login-box">
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Masukkan password untuk mengelola foto</div>
+    <label class="login-label">Password</label>
+    <input class="login-input" id="login-input" type="password" placeholder="••••••••" autocomplete="off"/>
+    <div class="login-error" id="login-error">❌ Password salah, coba lagi</div>
+    <button class="login-submit" onclick="submitLogin()">Masuk</button>
+  </div>
+</div>
+
 </body>
 </html>
