@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MNY. — Muhammad Novi Yanuar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="follower"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MNY.</div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#sertifikat">Sertifikat</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#portofolio">Portofolio</a></li>
+    <li><a href="#pkl" class="nav-btn">PKL</a></li>
+  </ul>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#tentang">Tentang</a>
+  <a href="#sertifikat">Sertifikat</a>
+  <a href="#pengalaman">Pengalaman</a>
+  <a href="#tools">Tools</a>
+  <a href="#portofolio">Portofolio</a>
+  <a href="#pkl" class="nav-btn">PKL</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="deco-ring deco-ring-1"></div>
+  <div class="deco-ring deco-ring-2"></div>
+  <div class="hero-left">
+    <div class="badge">UI/UX &amp; Web Developer</div>
+    <h1 class="hero-name">Muhammad<br>Novi <span class="accent">Yanuar</span></h1>
+    <p class="hero-desc">Membangun pengalaman digital yang bersih, intuitif, dan bermakna melalui desain UI/UX dan web development modern.</p>
+    <div class="hero-actions">
+      <a href="assets/CV Muhammad Novi Yanuar.pdf" target="_blank" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download CV
+      </a>
+      <a href="#tentang" class="btn-outline">Tentang Saya</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Proyek Selesai</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Tahun Pengalaman</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Sertifikasi</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card" style="padding:0;overflow:hidden;">
+        <img src="assets/Foto Jas.jpeg" alt="Muhammad Novi Yanuar" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:28px;"/>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(to top,rgba(36,72,85,0.95) 0%,transparent 100%);">
+          <div class="available-badge" style="margin:0;">
+            <span class="dot"></span>
+            <span class="available-text">Available for work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="tentang" id="tentang">
+  <div class="tentang-grid">
+    <div class="tentang-left animate-in">
+      <div class="section-label">Tentang Saya</div>
+      <h2 class="tentang-heading">Saya seorang<br><span class="hl">Developer</span> yang<br>bersemangat.</h2>
+      <p class="tentang-para">Mahasiswa aktif Universitas XYZ yang berfokus pada UI/UX Design dan Web Development. Saya senang menciptakan antarmuka yang bersih dan pengalaman pengguna yang menyenangkan.</p>
+      <p class="tentang-para">Terampil menggunakan Laravel, PHP, JavaScript, dan berbagai tools desain modern dalam berbagai proyek nyata.</p>
+      <div class="tentang-stats">
+        <div class="t-stat"><span class="t-stat-num">2+</span><span class="t-stat-label">Tahun Pengalaman</span></div>
+        <div class="t-stat"><span class="t-stat-num">10+</span><span class="t-stat-label">Proyek Selesai</span></div>
+        <div class="t-stat"><span class="t-stat-num">8</span><span class="t-stat-label">Sertifikat</span></div>
+      </div>
+    </div>
+    <div class="tentang-right animate-in" style="transition-delay:.15s">
+      <div class="keahlian-label">Keahlian</div>
+      <div class="skill-list">
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">UI/UX Design</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-pct="92"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">PHP / Laravel</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">MySQL</span><span class="skill-pct">78%</span></div><div class="skill-track"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Figma</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Git</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-pct="75"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section class="sertifikat" id="sertifikat">
+  <div class="sertifikat-inner">
+    <div class="sertifikat-header animate-in">
+      <div class="section-label">Prestasi</div>
+      <h2 class="sertifikat-heading">Sertifikat</h2>
+    </div>
+    <div class="sertifikat-grid">
+      <div class="sert-card animate-in" style="transition-delay:.05s">
+        <div class="sert-thumb" id="cert1-thumb"><img class="sert-img" id="cert1-img" src="" alt="Sertifikat 1" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Web Design Fundamentals</div><div class="sert-meta">Dicoding · 2023</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.10s">
+        <div class="sert-thumb" id="cert2-thumb"><img class="sert-img" id="cert2-img" src="" alt="Sertifikat 2" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M4 6h16M4 12h10M4 18h14"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Front-End Web Developer</div><div class="sert-meta">Dicoding · 2023</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.15s">
+        <div class="sert-thumb" id="cert3-thumb"><img class="sert-img" id="cert3-img" src="" alt="Sertifikat 3" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">UI/UX Design Expert</div><div class="sert-meta">Google · 2023</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.20s">
+        <div class="sert-thumb" id="cert4-thumb"><img class="sert-img" id="cert4-img" src="" alt="Sertifikat 4" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">JavaScript Algorithms</div><div class="sert-meta">freeCodeCamp · 2023</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.25s">
+        <div class="sert-thumb" id="cert5-thumb"><img class="sert-img" id="cert5-img" src="" alt="Sertifikat 5" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3v4M8 3v4M12 12v.01"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Laravel Framework</div><div class="sert-meta">Udemy · 2022</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.30s">
+        <div class="sert-thumb" id="cert6-thumb"><img class="sert-img" id="cert6-img" src="" alt="Sertifikat 6" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Figma for Beginners</div><div class="sert-meta">Coursera · 2022</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.35s">
+        <div class="sert-thumb" id="cert7-thumb"><img class="sert-img" id="cert7-img" src="" alt="Sertifikat 7" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Responsive Web Design</div><div class="sert-meta">freeCodeCamp · 2022</div></div>
+      </div>
+      <div class="sert-card animate-in" style="transition-delay:.40s">
+        <div class="sert-thumb" id="cert8-thumb"><img class="sert-img" id="cert8-img" src="" alt="Sertifikat 8" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
+        <div class="sert-body"><div class="sert-title">Python Programming</div><div class="sert-meta">Codecademy · 2021</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGALAMAN -->
+<section class="pengalaman" id="pengalaman">
+  <div class="pengalaman-inner">
+
+    <!-- LEFT: Timeline -->
+    <div class="pengalaman-left">
+      <div class="pengalaman-header animate-in">
+        <div class="section-label">Karier</div>
+        <h2 class="pengalaman-heading">Pengalaman</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item active animate-in" style="transition-delay:.05s">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-year">2023 — Sekarang</div>
+            <div class="tl-title">UI/UX Designer Intern</div>
+            <div class="tl-company">PT. Teknologi Maju · Bandung</div>
+            <div class="tl-desc">Merancang antarmuka untuk aplikasi mobile dan web, berkolaborasi dengan tim pengembang, serta melakukan user research dan usability testing.</div>
+            <div class="tl-tags">
+              <span class="tl-tag">Figma</span>
+              <span class="tl-tag">Prototyping</span>
+              <span class="tl-tag">User Research</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item animate-in" style="transition-delay:.12s">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-year">2022 — 2023</div>
+            <div class="tl-title">Web Developer Freelance</div>
+            <div class="tl-company">Remote</div>
+            <div class="tl-desc">Membangun website untuk UMKM dan startup menggunakan Laravel, PHP, dan MySQL. Mengelola proyek dari konsep hingga deployment.</div>
+            <div class="tl-tags">
+              <span class="tl-tag">Laravel</span>
+              <span class="tl-tag">PHP</span>
+              <span class="tl-tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item animate-in" style="transition-delay:.20s">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-year">2021 — 2022</div>
+            <div class="tl-title">Asisten Laboratorium</div>
+            <div class="tl-company">Universitas XYZ · Bandung</div>
+            <div class="tl-desc">Membantu mahasiswa dalam praktikum pemrograman dasar dan web development. Membuat modul praktikum dan materi belajar.</div>
+            <div class="tl-tags">
+              <span class="tl-tag">Teaching</span>
+              <span class="tl-tag">HTML/CSS</span>
+              <span class="tl-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: Card -->
+    <div class="pengalaman-right animate-in" style="transition-delay:.1s">
+      <div class="exp-card">
+        <div class="exp-card-img" id="exp-hero-thumb">
+          <div class="img-deco1"></div>
+          <div class="img-deco2"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.5)" stroke-width="1">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <path d="M7 7h4M7 11h6M7 15h2" stroke-width="1.2"/>
+          </svg>
+          <img id="exp-hero-img" src="" alt="Foto Pengalaman" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+          <div class="thumb-actions empty" id="exp-hero-actions" style="border-radius:0;">
+            <button class="thumb-btn thumb-btn-change" onclick="event.stopPropagation();getOrCreateInput('exp-hero').value='';getOrCreateInput('exp-hero').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Upload Foto
+            </button>
+            <button class="thumb-btn thumb-btn-zoom" style="display:none" onclick="event.stopPropagation();var i=document.getElementById('exp-hero-img');if(i&&i.src)openLightbox(i.src,'Foto Pengalaman')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg> Lihat
+            </button>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-label">Posisi Saat Ini</div>
+          <div class="exp-card-role">UI/UX Designer Intern</div>
+          <div class="exp-card-company">PT. Teknologi Maju · Bandung</div>
+          <div class="exp-card-divider"></div>
+          <div class="exp-card-stats">
+            <div class="exp-cs">
+              <span class="exp-cs-num">3+</span>
+              <span class="exp-cs-label">Tahun Aktif</span>
+            </div>
+            <div class="exp-cs-div"></div>
+            <div class="exp-cs">
+              <span class="exp-cs-num">10+</span>
+              <span class="exp-cs-label">Proyek</span>
+            </div>
+            <div class="exp-cs-div"></div>
+            <div class="exp-cs">
+              <span class="exp-cs-num">3</span>
+              <span class="exp-cs-label">Perusahaan</span>
+            </div>
+          </div>
+          <div class="exp-card-badge">
+            <span class="exp-badge-dot"></span>
+            <span class="exp-badge-txt">Aktif Bekerja</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools" id="tools">
+  <div class="tools-inner">
+    <div class="tools-header animate-in">
+      <div class="section-label">Teknologi</div>
+      <h2 class="tools-heading">Tools &amp; Tech</h2>
+    </div>
+    <div class="tools-grid animate-in" style="transition-delay:.1s">
+      <div class="tool-card"><div class="tool-icon">🌐</div><div class="tool-name">HTML</div></div>
+      <div class="tool-card"><div class="tool-icon">🎨</div><div class="tool-name">CSS</div></div>
+      <div class="tool-card"><div class="tool-icon">⚡</div><div class="tool-name">JavaScript</div></div>
+      <div class="tool-card"><div class="tool-icon">🐘</div><div class="tool-name">PHP</div></div>
+      <div class="tool-card"><div class="tool-icon">🔴</div><div class="tool-name">Laravel</div></div>
+      <div class="tool-card"><div class="tool-icon">🗄️</div><div class="tool-name">MySQL</div></div>
+      <div class="tool-card"><div class="tool-icon">🌿</div><div class="tool-name">Git</div></div>
+      <div class="tool-card"><div class="tool-icon">✏️</div><div class="tool-name">Figma</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTOFOLIO -->
+<section class="portofolio" id="portofolio">
+  <div class="portofolio-inner">
+    <div class="portofolio-header animate-in">
+      <div class="section-label">Karya Saya</div>
+      <h2 class="portofolio-heading">Portofolio</h2>
+    </div>
+    <div class="porto-grid">
+
+      <div class="porto-card animate-in" style="transition-delay:.05s">
+        <div class="porto-thumb" id="porto1-thumb" title="Klik untuk upload foto"><img id="porto1-img" src="" alt="Porto 1" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">Sistem Informasi Akademik</div>
+          <div class="porto-desc">Web app manajemen data akademik universitas berbasis Laravel.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-laravel">Laravel</span>
+            <span class="porto-tag tag-mysql">MySQL</span>
+            <span class="porto-tag tag-tailwind">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="porto-card animate-in" style="transition-delay:.10s">
+        <div class="porto-thumb" id="porto2-thumb" title="Klik untuk upload foto"><img id="porto2-img" src="" alt="Porto 2" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">E-Commerce Platform</div>
+          <div class="porto-desc">Platform belanja online lengkap dengan manajemen produk dan pembayaran.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-laravel">Laravel</span>
+            <span class="porto-tag tag-js">JS</span>
+            <span class="porto-tag tag-mysql">MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="porto-card animate-in" style="transition-delay:.15s">
+        <div class="porto-thumb" id="porto3-thumb" title="Klik untuk upload foto"><img id="porto3-img" src="" alt="Porto 3" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">UI Kit Design System</div>
+          <div class="porto-desc">Komponen UI lengkap di Figma untuk konsistensi desain tim.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-figma">Figma</span>
+            <span class="porto-tag tag-uiux">UI/UX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="porto-card animate-in" style="transition-delay:.20s">
+        <div class="porto-thumb" id="porto4-thumb" title="Klik untuk upload foto"><img id="porto4-img" src="" alt="Porto 4" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">Landing Page UMKM</div>
+          <div class="porto-desc">Website profil dan pemasaran untuk pelaku usaha kecil menengah.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-php">PHP</span>
+            <span class="porto-tag tag-js">JS</span>
+            <span class="porto-tag tag-tailwind">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="porto-card animate-in" style="transition-delay:.25s">
+        <div class="porto-thumb" id="porto5-thumb" title="Klik untuk upload foto"><img id="porto5-img" src="" alt="Porto 5" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">App Manajemen Klinik</div>
+          <div class="porto-desc">Sistem pencatatan pasien dan jadwal dokter berbasis web.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-laravel">Laravel</span>
+            <span class="porto-tag tag-mysql">MySQL</span>
+            <span class="porto-tag tag-figma">Figma</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="porto-card animate-in" style="transition-delay:.30s">
+        <div class="porto-thumb" id="porto6-thumb" title="Klik untuk upload foto"><img id="porto6-img" src="" alt="Porto 6" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+          <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M4 4h16v16H4zM9 4v16M4 9h5M4 14h5M14 4l-5 8h5l-5 8"/></svg>
+          <div class="porto-thumb-overlay"><span class="porto-overlay-text">Lihat Proyek</span><span class="porto-upload-hint">+ Foto</span></div>
+        </div>
+        <div class="porto-body">
+          <div class="porto-title">Dashboard Admin Analytics</div>
+          <div class="porto-desc">Dashboard visualisasi data penjualan dan monitoring performa bisnis.</div>
+          <div class="porto-tags">
+            <span class="porto-tag tag-react">React</span>
+            <span class="porto-tag tag-js">JS</span>
+            <span class="porto-tag tag-uiux">UI/UX</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PKL -->
+<section class="pkl" id="pkl">
+  <div class="pkl-inner">
+
+    <div class="pkl-header animate-in">
+      <div class="section-label">Praktik Kerja Lapangan</div>
+      <h2 class="pkl-heading">Pengalaman PKL</h2>
+    </div>
+
+    <!-- TOP: Gambar + Info -->
+    <div class="pkl-top animate-in" style="transition-delay:.05s">
+      <div class="pkl-img-card" id="pkl-hero-thumb">
+        <img id="pkl-hero-img" src="" alt="Foto PKL" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px;"/>
+        <span id="pkl-hero-emoji">🏢</span>
+        <div class="thumb-actions empty" id="pkl-hero-actions">
+          <button class="thumb-btn thumb-btn-change" onclick="event.stopPropagation();getOrCreateInput('pkl-hero').value='';getOrCreateInput('pkl-hero').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Upload Foto
+          </button>
+          <button class="thumb-btn thumb-btn-zoom" style="display:none" onclick="event.stopPropagation();var i=document.getElementById('pkl-hero-img');if(i&&i.src)openLightbox(i.src,'Foto PKL')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg> Lihat
+          </button>
+        </div>
+      </div>
+      <div class="pkl-info-card">
+        <div>
+          <div class="pkl-info-label">Tempat PKL</div>
+          <div class="pkl-company">Polres Tenggarong</div>
+          <div class="pkl-address">Bagian SKCK — Tenggarong, Kalimantan Timur</div>
+        </div>
+        <div class="pkl-meta-grid">
+          <div class="pkl-meta-item">
+            <div class="pkl-meta-key">Divisi</div>
+            <div class="pkl-meta-val">Administrasi SKCK</div>
+          </div>
+          <div class="pkl-meta-item">
+            <div class="pkl-meta-key">Periode</div>
+            <div class="pkl-meta-val">Juni — Desember 2025</div>
+          </div>
+          <div class="pkl-meta-item pkl-meta-durasi">
+            <div class="pkl-meta-key">Durasi</div>
+            <div class="pkl-meta-val">6 Bulan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MID: Deskripsi + Pencapaian -->
+    <div class="pkl-mid animate-in" style="transition-delay:.10s">
+      <div class="pkl-desc-card">
+        <div class="pkl-card-label">Deskripsi Kegiatan</div>
+        <p class="pkl-desc-text">
+          Selama PKL di Polres Tenggarong bagian SKCK, saya melayani lebih dari 30 pemohon per hari dengan akurasi tinggi. Memverifikasi dan menginput data pemohon ke sistem administrasi kepolisian secara teliti, mengelola arsip dan mendigitalisasi dokumen fisik, serta membuat laporan rekap data harian menggunakan Microsoft Excel dan sistem berbasis web.
+        </p>
+      </div>
+      <div class="pkl-achieve-card">
+        <div class="pkl-card-label">Pencapaian</div>
+        <div class="pkl-achieve-list">
+          <div class="pkl-achieve-item">
+            <div class="pkl-achieve-icon">🏆</div>
+            <div>
+              <div class="pkl-achieve-title">Kepercayaan Mandiri</div>
+              <div class="pkl-achieve-sub">Mendapat kepercayaan menangani tugas secara mandiri dari atasan atas kinerja yang konsisten.</div>
+            </div>
+          </div>
+          <div class="pkl-achieve-item">
+            <div class="pkl-achieve-icon">📊</div>
+            <div>
+              <div class="pkl-achieve-title">Digitalisasi Dokumen</div>
+              <div class="pkl-achieve-sub">Berhasil mengelola arsip dan mendigitalisasi dokumen fisik ke format digital secara efisien.</div>
+            </div>
+          </div>
+          <div class="pkl-achieve-item">
+            <div class="pkl-achieve-icon">🔍</div>
+            <div>
+              <div class="pkl-achieve-title">Temukan 3+ Ketidaksesuaian Data</div>
+              <div class="pkl-achieve-sub">Mengidentifikasi lebih dari 3 ketidaksesuaian data dalam sistem administrasi untuk perbaikan akurasi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: Dokumentasi + Teknologi -->
+    <div class="pkl-bottom animate-in" style="transition-delay:.15s">
+      <div class="pkl-card-label">Dokumentasi Kegiatan</div>
+      <div class="pkl-doc-grid">
+        <div class="pkl-doc-item" id="pkl1-thumb" title="Klik untuk upload foto">
+          <img id="pkl1-img" src="" alt="Dokumentasi 1" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0;"/>
+          <span class="pkl-doc-emoji">📋</span>
+          <span class="pkl-doc-hint">+ Foto</span>
+        </div>
+        <div class="pkl-doc-item" id="pkl2-thumb" title="Klik untuk upload foto">
+          <img id="pkl2-img" src="" alt="Dokumentasi 2" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0;"/>
+          <span class="pkl-doc-emoji">🖥️</span>
+          <span class="pkl-doc-hint">+ Foto</span>
+        </div>
+        <div class="pkl-doc-item" id="pkl3-thumb" title="Klik untuk upload foto">
+          <img id="pkl3-img" src="" alt="Dokumentasi 3" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0;"/>
+          <span class="pkl-doc-emoji">📁</span>
+          <span class="pkl-doc-hint">+ Foto</span>
+        </div>
+        <div class="pkl-doc-item" id="pkl4-thumb" title="Klik untuk upload foto">
+          <img id="pkl4-img" src="" alt="Dokumentasi 4" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0;"/>
+          <span class="pkl-doc-emoji">📝</span>
+          <span class="pkl-doc-hint">+ Foto</span>
+        </div>
+      </div>
+      <div class="pkl-card-label">Teknologi yang Digunakan Selama PKL</div>
+      <div class="pkl-tech-wrap">
+        <span class="pkl-tech-tag">Microsoft Word</span>
+        <span class="pkl-tech-tag">Microsoft Excel</span>
+        <span class="pkl-tech-tag">Google Workspace</span>
+        <span class="pkl-tech-tag">Sistem Administrasi Web</span>
+        <span class="pkl-tech-tag t-figma">Figma</span>
+        <span class="pkl-tech-tag t-html">HTML / CSS</span>
+        <span class="pkl-tech-tag t-js">JavaScript</span>
+        <span class="pkl-tech-tag">Pengarsipan Digital</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<input type="file" class="cert-file-input" id="cert1-input" accept="image/*" data-cert="cert1"/>
+<input type="file" class="cert-file-input" id="cert2-input" accept="image/*" data-cert="cert2"/>
+<input type="file" class="cert-file-input" id="cert3-input" accept="image/*" data-cert="cert3"/>
+<input type="file" class="cert-file-input" id="cert4-input" accept="image/*" data-cert="cert4"/>
+<input type="file" class="cert-file-input" id="cert5-input" accept="image/*" data-cert="cert5"/>
+<input type="file" class="cert-file-input" id="cert6-input" accept="image/*" data-cert="cert6"/>
+<input type="file" class="cert-file-input" id="cert7-input" accept="image/*" data-cert="cert7"/>
+<input type="file" class="cert-file-input" id="cert8-input" accept="image/*" data-cert="cert8"/>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <div class="lightbox-box" id="lightbox-box">
+    <img id="lightbox-img" src="" alt=""/>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+  <script src="js/main.js"></script>
+</body>
+</html>
