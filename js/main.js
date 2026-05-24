@@ -1,3 +1,104 @@
+
+// ══════════════════════════════════════
+//  SCROLL TO TOP
+// ══════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top');
+  if (!btn) return;
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// ══════════════════════════════════════
+//  ACTIVE NAV HIGHLIGHT
+// ══════════════════════════════════════
+(function initNavHighlight() {
+  const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+  const sections = document.querySelectorAll('section[data-section]');
+
+  if (!navLinks.length || !sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('data-section');
+        navLinks.forEach(a => {
+          a.classList.toggle('nav-active', a.getAttribute('data-nav') === id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+})();
+
+// ══════════════════════════════════════
+//  PORTO CARD — Link handler
+//  Replace '#' below with real URLs
+// ══════════════════════════════════════
+const portoLinks = {
+  porto1: '#',   // ganti dengan link proyek 1
+  porto2: '#',   // ganti dengan link proyek 2
+  porto3: '#',   // ganti dengan link proyek 3
+  porto4: '#',   // ganti dengan link proyek 4
+  porto5: '#',   // ganti dengan link proyek 5
+  porto6: '#',   // ganti dengan link proyek 6
+};
+
+
+// ══════════════════════════════════════
+//  LOADING SCREEN
+// ══════════════════════════════════════
+// Loading screen — hilang setelah animasi selesai (tidak tunggu aset)
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const screen = document.getElementById('loading-screen');
+    if (screen) screen.classList.add('hide');
+  }, 1800);
+});
+
+// ══════════════════════════════════════
+//  DARK MODE
+// ══════════════════════════════════════
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const newTheme = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('mny_theme', newTheme);
+  const knob = document.getElementById('toggle-knob');
+  if (knob) knob.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+}
+
+// Restore saved theme
+(function() {
+  const saved = localStorage.getItem('mny_theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    const knob = document.getElementById('toggle-knob');
+    if (knob) knob.textContent = '🌙';
+  }
+})();
+
+// ══════════════════════════════════════
+//  COUNTER ANIMATION
+// ══════════════════════════════════════
+function animateCounter(el) {
+  const target = +el.dataset.target || 0;
+  const duration = 1600;
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // easeOutExpo
+    const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    const current = Math.floor(ease * target);
+    el.textContent = current;
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
 // ══════════════════════════════════════════
 //  AUTH — Ganti PASSWORD di bawah ini
 // ══════════════════════════════════════════
@@ -126,6 +227,102 @@ function submitLogin() {
 
     document.querySelectorAll('.animate-in').forEach(el => io.observe(el));
 
+
+  // ── SKILL BAR COLOR PICKER ──
+  const skillPalettes = [
+    // [bar gradient start, bar gradient mid, label color]
+    ['#244855','#3a7a8f','#244855'],   // default teal
+    ['#e9a84c','#f5c87a','#e9a84c'],   // gold
+    ['#7c3aed','#a855f7','#7c3aed'],   // purple
+    ['#0891b2','#22d3ee','#0891b2'],   // cyan
+    ['#16a34a','#4ade80','#16a34a'],   // green
+    ['#dc2626','#f87171','#dc2626'],   // red
+    ['#db2777','#f472b6','#db2777'],   // pink
+    ['#d97706','#fbbf24','#d97706'],   // amber
+  ];
+
+  // Color dot picker UI
+  function buildColorPicker(skillItem, fillEl, pctEl) {
+    // Remove existing picker
+    const old = skillItem.querySelector('.skill-picker');
+    if (old) old.remove();
+
+    const picker = document.createElement('div');
+    picker.className = 'skill-picker';
+    picker.innerHTML = skillPalettes.map((p, i) =>
+      `<span class="skill-color-dot" data-idx="${i}" style="background:${p[0]}" title="Warna ${i+1}"></span>`
+    ).join('');
+
+    picker.querySelectorAll('.skill-color-dot').forEach(dot => {
+      dot.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const pal = skillPalettes[+this.dataset.idx];
+        fillEl.style.background = `linear-gradient(90deg,${pal[0]},${pal[1]},${pal[0]})`;
+        fillEl.style.backgroundSize = '200% 100%';
+        pctEl.style.color = pal[0];
+        // mark active dot
+        picker.querySelectorAll('.skill-color-dot').forEach(d => d.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    skillItem.style.position = 'relative';
+    skillItem.appendChild(picker);
+  }
+
+  document.querySelectorAll('.skill-item').forEach(item => {
+    const fill = item.querySelector('.skill-fill');
+    const pct  = item.querySelector('.skill-pct');
+    if (!fill || !pct) return;
+    buildColorPicker(item, fill, pct);
+
+    // Show picker on hover
+    item.addEventListener('mouseenter', () => {
+      const p = item.querySelector('.skill-picker');
+      if (p) p.classList.add('visible');
+    });
+    item.addEventListener('mouseleave', () => {
+      const p = item.querySelector('.skill-picker');
+      if (p) p.classList.remove('visible');
+    });
+  });
+
+
+
+
+  // Porto card — inject overlay link button
+  Object.keys(portoLinks).forEach(id => {
+    const thumb = document.getElementById(id + '-thumb');
+    if (!thumb) return;
+    // Add overlay link if not exists
+    let overlay = thumb.querySelector('.porto-thumb-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'porto-thumb-overlay';
+      thumb.appendChild(overlay);
+    }
+    overlay.innerHTML = `
+      <span class="porto-overlay-text">Lihat Proyek</span>
+      <a class="porto-overlay-link" href="${portoLinks[id]}" target="_blank" onclick="event.stopPropagation()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+        </svg>
+        Buka Proyek
+      </a>
+    `;
+  });
+
+  // Counter observer
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count-num').forEach(el => counterIO.observe(el));
+
   // Auth init — hide upload buttons by default, show only if logged in
   hideAdminUI();
   if (isLoggedIn()) showAdminUI();
@@ -208,6 +405,7 @@ function submitLogin() {
 
   // ── Unified click-to-upload + lightbox ──
   const SLOT_MAP = {
+    profile:'Foto Profil',
     cert1:'Web Design Fundamentals', cert2:'Front-End Web Developer',
     cert3:'UI/UX Design Expert',     cert4:'JavaScript Algorithms',
     cert5:'Laravel Framework',        cert6:'Figma for Beginners',
@@ -329,6 +527,25 @@ function submitLogin() {
   // Init all slots
   // Init all slots
   Object.keys(SLOT_MAP).forEach(id => setupSlot(id));
+
+  // Profile photo special setup — thumb is the profile-card itself
+  (function() {
+    const card  = document.querySelector('.profile-card');
+    const img   = card ? card.querySelector('img') : null;
+    if (!card || !img) return;
+
+    // Give it an id so setupSlot can find it
+    card.id = 'profile-thumb';
+    img.id  = 'profile-img';
+
+    // Make card position relative for overlay
+    card.style.position = 'relative';
+
+    setupSlot('profile');
+
+    // After setupSlot, restore from IndexedDB overrides the src=assets/foto.jpg
+    // If no saved photo, keep the original foto.jpg
+  })();
 
   window.applyImg = applyImg;
 
