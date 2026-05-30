@@ -33,10 +33,43 @@
 
 
 <!-- LOADING SCREEN -->
+<canvas id="web-canvas"></canvas>
 <div id="loading-screen">
+
+  <!-- Avengers A logo — muncul di tengah loading -->
+  <div class="loader-avengers" id="loader-avengers">
+    <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" class="avengers-svg">
+      <!-- Outer glow ring -->
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(251,233,208,.08)" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(251,233,208,.15)" stroke-width="1.5"
+        stroke-dasharray="565" stroke-dashoffset="565"
+        class="avengers-ring"/>
+      <!-- Big A -->
+      <!-- Left leg -->
+      <polygon points="100,8 48,178 68,178 100,80" fill="#FBE9D0" opacity=".92"/>
+      <!-- Right leg -->
+      <polygon points="100,8 152,178 132,178 100,80" fill="#FBE9D0" opacity=".92"/>
+      <!-- Crossbar cutout area (dark) -->
+      <polygon points="61,130 139,130 133,112 67,112" fill="#244855"/>
+      <!-- Crossbar fill -->
+      <polygon points="65,126 135,126 130,114 70,114" fill="#FBE9D0" opacity=".85"/>
+      <!-- Sharp tip highlight -->
+      <polygon points="100,8 107,30 93,30" fill="rgba(251,233,208,.4)"/>
+    </svg>
+    <!-- Tagline bawah logo -->
+    <div class="avengers-tagline">A S S E M B L E</div>
+  </div>
+
   <div class="loader-logo">MNY<span class="loader-dot">.</span></div>
-  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-  <div class="loader-text">Memuat Portofolio</div>
+
+  <div class="loader-bar-wrap" id="loader-bar-wrap">
+    <div class="loader-bar" id="loader-bar"></div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+
+  <div class="loader-info" id="loader-info">Menyiapkan portofolio terbaik Kamu&hellip;</div>
+  <div class="loader-text" data-i18n="loading">Memuat Portofolio</div>
+
 </div>
 
 
@@ -53,22 +86,28 @@
   <div class="logo">MNY.</div>
   <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    <li><a href="#tentang" data-nav="tentang">Tentang</a></li>
-    <li><a href="#sertifikat" data-nav="sertifikat">Sertifikat</a></li>
-    <li><a href="#pengalaman" data-nav="pengalaman">Pengalaman</a></li>
+    <li><a href="#tentang" data-nav="tentang" data-i18n="nav.about">Tentang</a></li>
+    <li><a href="#sertifikat" data-nav="sertifikat" data-i18n="nav.cert">Sertifikat</a></li>
+    <li><a href="#pengalaman" data-nav="pengalaman" data-i18n="nav.exp">Pengalaman</a></li>
     <li><a href="#tools" data-nav="tools">Tools</a></li>
-    <li><a href="#portofolio" data-nav="portofolio">Portofolio</a></li>
-    <li><a href="#kontak" data-nav="kontak">Kontak</a></li><li><a href="#pkl" class="nav-btn">PKL</a></li>
+    <li><a href="#portofolio" data-nav="portofolio" data-i18n="nav.porto">Portofolio</a></li>
+    <li><a href="#pkl" data-nav="pkl">PKL</a></li>
+    <li><a href="#kontak" data-nav="kontak" data-i18n="nav.contact">Kontak</a></li>
+    <li><a href="#guestbook" data-nav="guestbook" class="nav-btn">Guestbook</a></li>
+
   </ul>
 </nav>
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#tentang">Tentang</a>
-  <a href="#sertifikat">Sertifikat</a>
-  <a href="#pengalaman">Pengalaman</a>
+  <a href="#tentang" data-i18n="nav.about">Tentang</a>
+  <a href="#sertifikat" data-i18n="nav.cert">Sertifikat</a>
+  <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
   <a href="#tools">Tools</a>
-  <a href="#portofolio">Portofolio</a>
-  <a href="#pkl" class="nav-btn">PKL</a>
+  <a href="#portofolio" data-i18n="nav.porto">Portofolio</a>
+  <a href="#pkl">PKL</a>
+  <a href="#kontak" data-i18n="nav.contact">Kontak</a>
+  <a href="#guestbook" class="nav-btn">Guestbook</a>
+
 </div>
 
 <!-- HERO -->
@@ -76,23 +115,24 @@
   <div class="deco-ring deco-ring-1"></div>
   <div class="deco-ring deco-ring-2"></div>
   <div class="hero-left">
-    <div class="badge">UI/UX &amp; Web Developer</div>
+    <div class="badge" id="hero-badge"><span id="hero-typewriter"></span><span class="tw-cursor" id="tw-cursor">|</span></div>
     <h1 class="hero-name">Muhammad<br>Novi <span class="accent">Yanuar</span></h1>
-    <p class="hero-desc">Membangun pengalaman digital yang bersih, intuitif, dan bermakna melalui desain UI/UX dan web development modern.</p>
+    <p class="hero-desc" data-i18n="hero.desc">Membangun pengalaman digital yang bersih, intuitif, dan bermakna melalui desain UI/UX dan web development modern.</p>
     <div class="hero-actions">
-      <a href="assets/CV_Muhammad_Novi_Yanuar.pdf" target="_blank" target="_blank" class="btn-primary">
+      <a href="assets/CV Muhammad Novi Yanuar.pdf" target="_blank" target="_blank" class="btn-primary" data-i18n="hero.cv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         Download CV
       </a>
-      <a href="#tentang" class="btn-outline">Tentang Saya</a>
+      <a href="#tentang" class="btn-outline" data-i18n="hero.about">Tentang Saya</a>
     </div>
     <div class="stats-row">
-      <div class="stat"><span class="stat-num"><span class="count-num" data-target="12" data-suffix="+">0</span>+</span><span class="stat-label">Proyek Selesai</span></div>
+      <div class="stat"><span class="stat-num"><span class="count-num" data-target="12" data-suffix="+">0</span>+</span><span class="stat-label" data-i18n="hero.stat1">Proyek Selesai</span></div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num"><span class="count-num" data-target="3" data-suffix="+">0</span>+</span><span class="stat-label">Tahun Pengalaman</span></div>
+      <div class="stat"><span class="stat-num"><span class="count-num" data-target="3" data-suffix="+">0</span>+</span><span class="stat-label" data-i18n="hero.stat2">Tahun Pengalaman</span></div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num"><span class="count-num" data-target="8" data-suffix="+">0</span>+</span><span class="stat-label">Sertifikasi</span></div>
+      <div class="stat"><span class="stat-num"><span class="count-num" data-target="8" data-suffix="+">0</span>+</span><span class="stat-label" data-i18n="hero.stat3">Sertifikasi</span></div>
     </div>
+
   </div>
   <div class="hero-right">
     <div class="profile-card" style="padding:0;overflow:hidden;">
@@ -100,7 +140,7 @@
         <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(to top,rgba(36,72,85,0.95) 0%,transparent 100%);">
           <div class="available-badge" style="margin:0;">
             <span class="dot"></span>
-            <span class="available-text">Available for work</span>
+            <span class="available-text" data-i18n="hero.available">Available for work</span>
           </div>
         </div>
       </div>
@@ -112,18 +152,18 @@
 <section class="tentang" id="tentang" data-section="tentang">
   <div class="tentang-grid">
     <div class="tentang-left animate-in">
-      <div class="section-label">Tentang Saya</div>
-      <h2 class="tentang-heading">Saya seorang<br><span class="hl">Developer</span> yang<br>bersemangat.</h2>
-      <p class="tentang-para">Mahasiswa aktif Universitas XYZ yang berfokus pada UI/UX Design dan Web Development. Saya senang menciptakan antarmuka yang bersih dan pengalaman pengguna yang menyenangkan.</p>
-      <p class="tentang-para">Terampil menggunakan Laravel, PHP, JavaScript, dan berbagai tools desain modern dalam berbagai proyek nyata.</p>
+      <div class="section-label" data-i18n="about.label">Tentang Saya</div>
+      <h2 class="tentang-heading" data-i18n="about.heading">Saya seorang<br><span class="hl">Developer</span> yang<br>bersemangat.</h2>
+      <p class="tentang-para" data-i18n="about.p1">Mahasiswa aktif SMK 1 Tenggarong yang berfokus pada UI/UX Design dan Web Development. Saya senang menciptakan antarmuka yang bersih dan pengalaman pengguna yang menyenangkan.</p>
+      <p class="tentang-para" data-i18n="about.p2">Terampil menggunakan Laravel, PHP, JavaScript, dan berbagai tools desain modern dalam berbagai proyek nyata.</p>
       <div class="tentang-stats">
-        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="2" data-suffix="+">0</span>+</span><span class="t-stat-label">Tahun Pengalaman</span></div>
-        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="10" data-suffix="+">0</span>+</span><span class="t-stat-label">Proyek Selesai</span></div>
-        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="8" data-suffix="">0</span></span><span class="t-stat-label">Sertifikat</span></div>
+        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="3" data-suffix="+">0</span>+</span><span class="t-stat-label" data-i18n="hero.stat2">Tahun Pengalaman</span></div>
+        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="10" data-suffix="+">0</span>+</span><span class="t-stat-label" data-i18n="hero.stat1">Proyek Selesai</span></div>
+        <div class="t-stat"><span class="t-stat-num"><span class="count-num" data-target="8" data-suffix="">0</span></span><span class="t-stat-label" data-i18n="about.cert">Sertifikat</span></div>
       </div>
     </div>
     <div class="tentang-right animate-in" style="transition-delay:.15s">
-      <div class="keahlian-label">Keahlian</div>
+      <div class="keahlian-label" data-i18n="about.skills">Keahlian</div>
       <div class="skill-list">
         <div class="skill-item"><div class="skill-header"><span class="skill-name">UI/UX Design</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-pct="90"></div></div></div>
         <div class="skill-item"><div class="skill-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-pct="92"></div></div></div>
@@ -141,21 +181,21 @@
 <section class="sertifikat" id="sertifikat" data-section="sertifikat">
   <div class="sertifikat-inner">
     <div class="sertifikat-header animate-in">
-      <div class="section-label">Prestasi</div>
-      <h2 class="sertifikat-heading">Sertifikat</h2>
+      <div class="section-label" data-i18n="cert.label">Prestasi</div>
+      <h2 class="sertifikat-heading" data-i18n="cert.heading">Sertifikat</h2>
     </div>
     <div class="sertifikat-grid">
       <div class="sert-card animate-in" style="transition-delay:.05s">
         <div class="sert-thumb" id="cert1-thumb"><img class="sert-img" id="cert1-img" src="" alt="Sertifikat 1" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
-        <div class="sert-body"><div class="sert-title">Web Design Fundamentals</div><div class="sert-meta">Dicoding · 2023</div></div>
+        <div class="sert-body"><div class="sert-title">Sertifikat Excel </div><div class="sert-meta">JobSteek · 2025</div></div>
       </div>
       <div class="sert-card animate-in" style="transition-delay:.10s">
         <div class="sert-thumb" id="cert2-thumb"><img class="sert-img" id="cert2-img" src="" alt="Sertifikat 2" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M4 6h16M4 12h10M4 18h14"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
-        <div class="sert-body"><div class="sert-title">Front-End Web Developer</div><div class="sert-meta">Dicoding · 2023</div></div>
+        <div class="sert-body"><div class="sert-title">Sertifikat Pembuatan Cv</div><div class="sert-meta">JobSteek · 2025</div></div>
       </div>
       <div class="sert-card animate-in" style="transition-delay:.15s">
         <div class="sert-thumb" id="cert3-thumb"><img class="sert-img" id="cert3-img" src="" alt="Sertifikat 3" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
-        <div class="sert-body"><div class="sert-title">UI/UX Design Expert</div><div class="sert-meta">Google · 2023</div></div>
+        <div class="sert-body"><div class="sert-title">Piagam MPLS</div><div class="sert-meta">Sekolah · 2023</div></div>
       </div>
       <div class="sert-card animate-in" style="transition-delay:.20s">
         <div class="sert-thumb" id="cert4-thumb"><img class="sert-img" id="cert4-img" src="" alt="Sertifikat 4" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/><div class="sert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(251,233,208,0.6)" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="sert-upload-hint">+ Foto</span></div>
@@ -188,8 +228,8 @@
     <!-- LEFT: Timeline -->
     <div class="pengalaman-left">
       <div class="pengalaman-header animate-in">
-        <div class="section-label">Karier</div>
-        <h2 class="pengalaman-heading">Pengalaman</h2>
+        <div class="section-label" data-i18n="exp.label">Karier</div>
+        <h2 class="pengalaman-heading" data-i18n="exp.heading">Pengalaman</h2>
       </div>
 
       <div class="timeline">
@@ -197,10 +237,10 @@
         <div class="tl-item active animate-in" style="transition-delay:.05s">
           <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
           <div class="tl-content">
-            <div class="tl-year">2023 — Sekarang</div>
+            <div class="tl-year" data-i18n="exp.year1">2023 — Sekarang</div>
             <div class="tl-title">UI/UX Designer Intern</div>
-            <div class="tl-company">PT. Teknologi Maju · Bandung</div>
-            <div class="tl-desc">Merancang antarmuka untuk aplikasi mobile dan web, berkolaborasi dengan tim pengembang, serta melakukan user research dan usability testing.</div>
+            <div class="tl-company">SMK 1 Tenggarong · Kalimantan Timur</div>
+            <div class="tl-desc" data-i18n="exp.desc1">Merancang antarmuka untuk aplikasi mobile dan web, berkolaborasi dengan tim pengembang, serta melakukan user research dan usability testing.</div>
             <div class="tl-tags">
               <span class="tl-tag">Figma</span>
               <span class="tl-tag">Prototyping</span>
@@ -212,10 +252,10 @@
         <div class="tl-item animate-in" style="transition-delay:.12s">
           <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
           <div class="tl-content">
-            <div class="tl-year">2022 — 2023</div>
+            <div class="tl-year">2023 — 2025</div>
             <div class="tl-title">Web Developer Freelance</div>
             <div class="tl-company">Remote</div>
-            <div class="tl-desc">Membangun website untuk UMKM dan startup menggunakan Laravel, PHP, dan MySQL. Mengelola proyek dari konsep hingga deployment.</div>
+            <div class="tl-desc" data-i18n="exp.desc2">Membangun website untuk UMKM dan startup menggunakan Laravel, PHP, dan MySQL. Mengelola proyek dari konsep hingga deployment.</div>
             <div class="tl-tags">
               <span class="tl-tag">Laravel</span>
               <span class="tl-tag">PHP</span>
@@ -227,10 +267,10 @@
         <div class="tl-item animate-in" style="transition-delay:.20s">
           <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
           <div class="tl-content">
-            <div class="tl-year">2021 — 2022</div>
-            <div class="tl-title">Asisten Laboratorium</div>
-            <div class="tl-company">Universitas XYZ · Bandung</div>
-            <div class="tl-desc">Membantu mahasiswa dalam praktikum pemrograman dasar dan web development. Membuat modul praktikum dan materi belajar.</div>
+            <div class="tl-year">2023 — 2026</div>
+            <div class="tl-title" data-i18n="exp.title3">Membuat Modul Debian dan Web</div>
+            <div class="tl-company">SMK 1 Tenggarong · Kalimantan Timur</div>
+            <div class="tl-desc" data-i18n="exp.desc3">Membuat Modul Praktikum untuk mata pelajaran Pemrograman Dasar dan Pengembangan Web.</div>
             <div class="tl-tags">
               <span class="tl-tag">Teaching</span>
               <span class="tl-tag">HTML/CSS</span>
@@ -253,7 +293,7 @@
             <path d="M8 21h8M12 17v4"/>
             <path d="M7 7h4M7 11h6M7 15h2" stroke-width="1.2"/>
           </svg>
-          <img id="exp-hero-img" src="" alt="Foto Pengalaman" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+          <img id="exp-hero-img" src="Foto_Pengalaman.jpg" alt="Foto Pengalaman" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
           <div class="thumb-actions empty" id="exp-hero-actions" style="border-radius:0;">
             <button class="thumb-btn thumb-btn-change" onclick="event.stopPropagation();getOrCreateInput('exp-hero').value='';getOrCreateInput('exp-hero').click()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Upload Foto
@@ -266,7 +306,7 @@
         <div class="exp-card-body">
           <div class="exp-card-label">Posisi Saat Ini</div>
           <div class="exp-card-role">UI/UX Designer Intern</div>
-          <div class="exp-card-company">PT. Teknologi Maju · Bandung</div>
+          <div class="exp-card-company">SMK 1 Tenggarong · Kalimantan Timur</div>
           <div class="exp-card-divider"></div>
           <div class="exp-card-stats">
             <div class="exp-cs">
@@ -320,14 +360,13 @@
   <div class="portofolio-inner">
     <div class="portofolio-header animate-in">
       <div class="section-label">Karya Saya</div>
-      <h2 class="portofolio-heading">Portofolio</h2>
+      <h2 class="portofolio-heading" data-i18n="porto.heading">Portofolio</h2>
     </div>
     <div class="porto-grid">
 
       <div class="porto-card animate-in" style="transition-delay:.05s">
         <div class="porto-thumb" id="porto1-thumb" title="Klik untuk upload foto"><img id="porto1-img" src="" alt="Porto 1" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">Sistem Informasi Akademik</div>
@@ -343,11 +382,10 @@
       <div class="porto-card animate-in" style="transition-delay:.10s">
         <div class="porto-thumb" id="porto2-thumb" title="Klik untuk upload foto"><img id="porto2-img" src="" alt="Porto 2" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">E-Commerce Platform</div>
-          <div class="porto-desc">Platform belanja online lengkap dengan manajemen produk dan pembayaran.</div>
+          <div class="porto-desc" data-i18n="porto.desc2">Platform belanja online lengkap dengan manajemen produk dan pembayaran.</div>
           <div class="porto-tags">
             <span class="porto-tag tag-laravel">Laravel</span>
             <span class="porto-tag tag-js">JS</span>
@@ -359,11 +397,10 @@
       <div class="porto-card animate-in" style="transition-delay:.15s">
         <div class="porto-thumb" id="porto3-thumb" title="Klik untuk upload foto"><img id="porto3-img" src="" alt="Porto 3" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">UI Kit Design System</div>
-          <div class="porto-desc">Komponen UI lengkap di Figma untuk konsistensi desain tim.</div>
+          <div class="porto-desc" data-i18n="porto.desc3">Komponen UI lengkap di Figma untuk konsistensi desain tim.</div>
           <div class="porto-tags">
             <span class="porto-tag tag-figma">Figma</span>
             <span class="porto-tag tag-uiux">UI/UX</span>
@@ -374,11 +411,10 @@
       <div class="porto-card animate-in" style="transition-delay:.20s">
         <div class="porto-thumb" id="porto4-thumb" title="Klik untuk upload foto"><img id="porto4-img" src="" alt="Porto 4" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">Landing Page UMKM</div>
-          <div class="porto-desc">Website profil dan pemasaran untuk pelaku usaha kecil menengah.</div>
+          <div class="porto-desc" data-i18n="porto.desc4">Website profil dan pemasaran untuk pelaku usaha kecil menengah.</div>
           <div class="porto-tags">
             <span class="porto-tag tag-php">PHP</span>
             <span class="porto-tag tag-js">JS</span>
@@ -390,11 +426,10 @@
       <div class="porto-card animate-in" style="transition-delay:.25s">
         <div class="porto-thumb" id="porto5-thumb" title="Klik untuk upload foto"><img id="porto5-img" src="" alt="Porto 5" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">App Manajemen Klinik</div>
-          <div class="porto-desc">Sistem pencatatan pasien dan jadwal dokter berbasis web.</div>
+          <div class="porto-desc" data-i18n="porto.desc5">Sistem pencatatan pasien dan jadwal dokter berbasis web.</div>
           <div class="porto-tags">
             <span class="porto-tag tag-laravel">Laravel</span>
             <span class="porto-tag tag-mysql">MySQL</span>
@@ -406,11 +441,10 @@
       <div class="porto-card animate-in" style="transition-delay:.30s">
         <div class="porto-thumb" id="porto6-thumb" title="Klik untuk upload foto"><img id="porto6-img" src="" alt="Porto 6" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
           <svg class="porto-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(36,72,85,0.5)" stroke-width="1.5"><path d="M4 4h16v16H4zM9 4v16M4 9h5M4 14h5M14 4l-5 8h5l-5 8"/></svg>
-          <div class="porto-thumb-overlay"></div>
         </div>
         <div class="porto-body">
           <div class="porto-title">Dashboard Admin Analytics</div>
-          <div class="porto-desc">Dashboard visualisasi data penjualan dan monitoring performa bisnis.</div>
+          <div class="porto-desc" data-i18n="porto.desc6">Dashboard visualisasi data penjualan dan monitoring performa bisnis.</div>
           <div class="porto-tags">
             <span class="porto-tag tag-react">React</span>
             <span class="porto-tag tag-js">JS</span>
@@ -428,8 +462,8 @@
   <div class="pkl-inner">
 
     <div class="pkl-header animate-in">
-      <div class="section-label">Praktik Kerja Lapangan</div>
-      <h2 class="pkl-heading">Pengalaman PKL</h2>
+      <div class="section-label" data-i18n="pkl.label">Praktik Kerja Lapangan</div>
+      <h2 class="pkl-heading" data-i18n="pkl.heading">Pengalaman PKL</h2>
     </div>
 
     <!-- TOP: Gambar + Info -->
@@ -448,22 +482,22 @@
       </div>
       <div class="pkl-info-card">
         <div>
-          <div class="pkl-info-label">Tempat PKL</div>
+          <div class="pkl-info-label" data-i18n="pkl.place">Tempat PKL</div>
           <div class="pkl-company">Polres Tenggarong</div>
-          <div class="pkl-address">Bagian SKCK — Tenggarong, Kalimantan Timur</div>
+          <div class="pkl-address" data-i18n="pkl.address">Bagian SKCK — Tenggarong, Kalimantan Timur</div>
         </div>
         <div class="pkl-meta-grid">
           <div class="pkl-meta-item">
-            <div class="pkl-meta-key">Divisi</div>
-            <div class="pkl-meta-val">Administrasi SKCK</div>
+            <div class="pkl-meta-key" data-i18n="pkl.divisi">Divisi</div>
+            <div class="pkl-meta-val" data-i18n="pkl.divisiVal">Administrasi SKCK</div>
           </div>
           <div class="pkl-meta-item">
-            <div class="pkl-meta-key">Periode</div>
-            <div class="pkl-meta-val">Juni — Desember 2025</div>
+            <div class="pkl-meta-key" data-i18n="pkl.periode">Periode</div>
+            <div class="pkl-meta-val" data-i18n="pkl.periodeVal">Juni — Desember 2025</div>
           </div>
           <div class="pkl-meta-item pkl-meta-durasi">
-            <div class="pkl-meta-key">Durasi</div>
-            <div class="pkl-meta-val">6 Bulan</div>
+            <div class="pkl-meta-key" data-i18n="pkl.durasi">Durasi</div>
+            <div class="pkl-meta-val" data-i18n="pkl.durasiVal">6 Bulan</div>
           </div>
         </div>
       </div>
@@ -472,33 +506,33 @@
     <!-- MID: Deskripsi + Pencapaian -->
     <div class="pkl-mid animate-in" style="transition-delay:.10s">
       <div class="pkl-desc-card">
-        <div class="pkl-card-label">Deskripsi Kegiatan</div>
-        <p class="pkl-desc-text">
+        <div class="pkl-card-label" data-i18n="pkl.descLabel">Deskripsi Kegiatan</div>
+        <p class="pkl-desc-text" data-i18n="pkl.descText">
           Selama PKL di Polres Tenggarong bagian SKCK, saya melayani lebih dari 30 pemohon per hari dengan akurasi tinggi. Memverifikasi dan menginput data pemohon ke sistem administrasi kepolisian secara teliti, mengelola arsip dan mendigitalisasi dokumen fisik, serta membuat laporan rekap data harian menggunakan Microsoft Excel dan sistem berbasis web.
         </p>
       </div>
       <div class="pkl-achieve-card">
-        <div class="pkl-card-label">Pencapaian</div>
+        <div class="pkl-card-label" data-i18n="pkl.achieveLabel">Pencapaian</div>
         <div class="pkl-achieve-list">
           <div class="pkl-achieve-item">
             <div class="pkl-achieve-icon">🏆</div>
             <div>
-              <div class="pkl-achieve-title">Kepercayaan Mandiri</div>
-              <div class="pkl-achieve-sub">Mendapat kepercayaan menangani tugas secara mandiri dari atasan atas kinerja yang konsisten.</div>
+              <div class="pkl-achieve-title" data-i18n="pkl.achieve1Title">Kepercayaan Mandiri</div>
+              <div class="pkl-achieve-sub" data-i18n="pkl.achieve1Sub">Mendapat kepercayaan menangani tugas secara mandiri dari atasan atas kinerja yang konsisten.</div>
             </div>
           </div>
           <div class="pkl-achieve-item">
             <div class="pkl-achieve-icon">📊</div>
             <div>
-              <div class="pkl-achieve-title">Digitalisasi Dokumen</div>
-              <div class="pkl-achieve-sub">Berhasil mengelola arsip dan mendigitalisasi dokumen fisik ke format digital secara efisien.</div>
+              <div class="pkl-achieve-title" data-i18n="pkl.achieve2Title">Digitalisasi Dokumen</div>
+              <div class="pkl-achieve-sub" data-i18n="pkl.achieve2Sub">Berhasil mengelola arsip dan mendigitalisasi dokumen fisik ke format digital secara efisien.</div>
             </div>
           </div>
           <div class="pkl-achieve-item">
             <div class="pkl-achieve-icon">🔍</div>
             <div>
-              <div class="pkl-achieve-title">Temukan 3+ Ketidaksesuaian Data</div>
-              <div class="pkl-achieve-sub">Mengidentifikasi lebih dari 3 ketidaksesuaian data dalam sistem administrasi untuk perbaikan akurasi.</div>
+              <div class="pkl-achieve-title" data-i18n="pkl.achieve3Title">Temukan 3+ Ketidaksesuaian Data</div>
+              <div class="pkl-achieve-sub" data-i18n="pkl.achieve3Sub">Mengidentifikasi lebih dari 3 ketidaksesuaian data dalam sistem administrasi untuk perbaikan akurasi.</div>
             </div>
           </div>
         </div>
@@ -507,7 +541,7 @@
 
     <!-- BOTTOM: Dokumentasi + Teknologi -->
     <div class="pkl-bottom animate-in" style="transition-delay:.15s">
-      <div class="pkl-card-label">Dokumentasi Kegiatan</div>
+      <div class="pkl-card-label" data-i18n="pkl.docLabel">Dokumentasi Kegiatan</div>
       <div class="pkl-doc-grid">
         <div class="pkl-doc-item" id="pkl1-thumb" title="Klik untuk upload foto">
           <img id="pkl1-img" src="" alt="Dokumentasi 1" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0;"/>
@@ -530,16 +564,16 @@
           <span class="pkl-doc-hint">+ Foto</span>
         </div>
       </div>
-      <div class="pkl-card-label">Teknologi yang Digunakan Selama PKL</div>
+      <div class="pkl-card-label" data-i18n="pkl.techLabel">Teknologi yang Digunakan Selama PKL</div>
       <div class="pkl-tech-wrap">
-        <span class="pkl-tech-tag">Microsoft Word</span>
-        <span class="pkl-tech-tag">Microsoft Excel</span>
-        <span class="pkl-tech-tag">Google Workspace</span>
-        <span class="pkl-tech-tag">Sistem Administrasi Web</span>
+        <span class="pkl-tech-tag" data-i18n="pkl.tech1">Microsoft Word</span>
+        <span class="pkl-tech-tag" data-i18n="pkl.tech2">Microsoft Excel</span>
+        <span class="pkl-tech-tag" data-i18n="pkl.tech3">Google Workspace</span>
+        <span class="pkl-tech-tag" data-i18n="pkl.tech4">Sistem Administrasi Web</span>
         <span class="pkl-tech-tag t-figma">Figma</span>
         <span class="pkl-tech-tag t-html">HTML / CSS</span>
         <span class="pkl-tech-tag t-js">JavaScript</span>
-        <span class="pkl-tech-tag">Pengarsipan Digital</span>
+        <span class="pkl-tech-tag" data-i18n="pkl.tech5">Pengarsipan Digital</span>
       </div>
     </div>
 
@@ -551,9 +585,9 @@
 <section class="contact" id="kontak" data-section="kontak">
   <div class="contact-inner">
     <div class="contact-header animate-in">
-      <div class="section-label">Hubungi Saya</div>
-      <h2 class="contact-heading">Mari Berkolaborasi</h2>
-      <p class="contact-sub">Terbuka untuk proyek freelance, kerja sama, atau sekadar ngobrol seputar desain dan web development.</p>
+      <div class="section-label" data-i18n="contact.label">Hubungi Saya</div>
+      <h2 class="contact-heading" data-i18n="contact.heading">Mari Berkolaborasi</h2>
+      <p class="contact-sub" data-i18n="contact.sub">Terbuka untuk proyek freelance, kerja sama, atau sekadar ngobrol seputar desain dan web development.</p>
     </div>
     <div class="contact-grid animate-in" style="transition-delay:.1s">
 
@@ -563,7 +597,7 @@
           <a href="mailto:muhammadnoviyanuar1@gmail.com" class="contact-link">
             <div class="cl-icon">📧</div>
             <div class="cl-text">
-              <span class="cl-label">Email</span>
+              <span class="cl-label" data-i18n="contact.email">Email</span>
               <span class="cl-value">muhammadnoviyanuar1@gmail.com</span>
             </div>
           </a>
@@ -586,10 +620,10 @@
               <span class="cl-value">Muhammad Novi Yanuar</span>
             </div>
           </a>
-          <a href="#" class="contact-link">
+          <a href="https://www.google.com/maps/@-0.4019688,116.9409967,3a,75y,90t/data=!3m7!1e1!3m5!1s8YXA7HYb4wo5XJydBh5_pA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D8YXA7HYb4wo5XJydBh5_pA%26yaw%3D0!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="contact-link">
             <div class="cl-icon">📍</div>
             <div class="cl-text">
-              <span class="cl-label">Lokasi</span>
+              <span class="cl-label" data-i18n="contact.location">Lokasi</span>
               <span class="cl-value">Tenggarong, Kalimantan Timur</span>
             </div>
           </a>
@@ -598,10 +632,10 @@
 
       <!-- Right: form -->
       <div class="contact-form-card">
-        <div class="form-title">Kirim Pesan 💌</div>
+        <div class="form-title" data-i18n="contact.formTitle">Kirim Pesan 💌</div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Nama</label>
+            <label class="form-label" data-i18n="contact.name">Nama</label>
             <input class="form-input" id="form-nama" type="text" placeholder="Nama kamu"/>
           </div>
           <div class="form-group">
@@ -610,21 +644,99 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Subjek</label>
+          <label class="form-label" data-i18n="contact.subject">Subjek</label>
           <input class="form-input" id="form-subjek" type="text" placeholder="Tentang apa?"/>
         </div>
         <div class="form-group">
-          <label class="form-label">Pesan</label>
+          <label class="form-label" data-i18n="contact.message">Pesan</label>
           <textarea class="form-textarea" id="form-pesan" placeholder="Tulis pesanmu di sini..."></textarea>
         </div>
-        <button class="form-submit" onclick="submitForm()">
+        <button class="form-submit" onclick="submitForm()" data-i18n="contact.send">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
           Kirim Pesan
         </button>
-        <div class="form-success" id="form-success">✅ Pesan terkirim! Saya akan segera membalas.</div>
+        <div class="form-success" id="form-success" data-i18n="contact.success">✅ Pesan terkirim! Saya akan segera membalas.</div>
+
+        <!-- HIRE ME BUTTON -->
+        <button class="hireme-btn" id="hireme-btn" onclick="fireHireMe(this)">
+          <span class="hireme-emoji">🚀</span>
+          <span class="hireme-text">Hire Me!</span>
+        </button>
       </div>
 
+  <!-- HIRE ME MODAL -->
+  <div class="hireme-overlay" id="hireme-overlay" onclick="if(event.target===this)closeHireMe()">
+    <div class="hireme-modal" id="hireme-modal">
+      <button class="hireme-close" onclick="closeHireMe()">✕</button>
+      <div class="hireme-modal-emoji" id="hireme-modal-emoji">🎉</div>
+      <div class="hireme-modal-title" id="hireme-modal-title">Yeay, kamu serius!</div>
+      <div class="hireme-modal-msg" id="hireme-modal-msg">Saya siap terbang ke tim kamu kapanpun. Hubungi lewat email atau WhatsApp ya!</div>
+      <div class="hireme-modal-actions">
+        <a href="mailto:muhammadnoviyanuar1@gmail.com" class="hireme-action-btn hireme-email">📧 Email Sekarang</a>
+        <a href="https://wa.me/6282253864318" target="_blank" class="hireme-action-btn hireme-wa">💬 WhatsApp</a>
+      </div>
     </div>
+  </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GUESTBOOK ════════ -->
+<section class="guestbook-section" id="guestbook" data-section="guestbook">
+  <div class="guestbook-inner">
+    <div class="gb-header animate-in">
+      <div class="section-label" data-i18n="gb.label">Guestbook</div>
+      <h2 class="gb-title" data-i18n="gb.title">Tinggalkan <span class="hl-gb">Pesan</span></h2>
+      <p class="gb-sub" data-i18n="gb.sub">Terima kasih sudah mengunjungi portofolio saya. Tulis pesan, saran, atau sapa — saya selalu senang mendengarnya! 👋</p>
+    </div>
+
+    <div class="gb-toast" id="gb-toast" data-i18n="gb.toast">✅ Pesan berhasil dikirim!</div>
+
+    <div class="gb-form animate-in" style="transition-delay:.1s">
+      <div class="gb-row">
+        <div class="gb-field">
+          <label class="gb-label-field" for="gb-nama" data-i18n="gb.nama">Nama</label>
+          <input class="gb-input" id="gb-nama" type="text" placeholder="Nama kamu" maxlength="40"/>
+        </div>
+        <div class="gb-field">
+          <label class="gb-label-field" for="gb-asal" data-i18n="gb.asal">Asal / Profesi</label>
+          <input class="gb-input" id="gb-asal" type="text" placeholder="Jakarta / Designer" maxlength="40"/>
+        </div>
+      </div>
+      <div class="gb-field" style="margin-bottom:16px">
+        <label class="gb-label-field" for="gb-pesan" data-i18n="gb.pesan">Pesan</label>
+        <textarea class="gb-textarea" id="gb-pesan" placeholder="Tulis pesanmu di sini..." maxlength="240" oninput="gbUpdateChar()"></textarea>
+        <div class="gb-charcount" id="gb-char-count">0 / 240</div>
+      </div>
+      <div style="margin-bottom:20px">
+        <div class="gb-label-field" data-i18n="gb.mood" style="margin-bottom:8px">Mood</div>
+        <div class="gb-emoji-opts" id="gb-emoji-opts">
+          <div class="gb-emoji-opt selected" data-val="👋">👋</div>
+          <div class="gb-emoji-opt" data-val="🔥">🔥</div>
+          <div class="gb-emoji-opt" data-val="💡">💡</div>
+          <div class="gb-emoji-opt" data-val="✨">✨</div>
+          <div class="gb-emoji-opt" data-val="🤝">🤝</div>
+          <div class="gb-emoji-opt" data-val="❤️">❤️</div>
+          <div class="gb-emoji-opt" data-val="🎉">🎉</div>
+          <div class="gb-emoji-opt" data-val="👏">👏</div>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="gbSubmit()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        <span data-i18n="gb.send">Kirim Pesan</span>
+      </button>
+    </div>
+
+    <div class="gb-entries-header animate-in" style="transition-delay:.15s">
+      <div class="gb-entries-title" data-i18n="gb.inbox">Pesan Masuk</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="gb-count-badge" id="gb-count">0 pesan</span>
+        <button class="gb-clear-btn" onclick="gbClearAll()" data-i18n="gb.clearAll">Hapus semua</button>
+      </div>
+    </div>
+
+    <div id="gb-list" class="animate-in" style="transition-delay:.2s"></div>
   </div>
 </section>
 
@@ -793,9 +905,22 @@
   </div><!-- end footer-city -->
 
   <!-- Footer Bar -->
+  <div class="footer-visitor-row">
+    <span class="fv-dot"></span>
+    <span id="footer-visitor-text">Memuat data pengunjung…</span>
+  </div>
+
   <div class="footer-bar">
-    <div class="footer-logo">MNY.</div>
-    <div class="footer-copy">
+    <div class="footer-left">
+      <div class="footer-logo">MNY.</div>
+      <div class="footer-lang">
+        <button id="lang-toggle" onclick="toggleLang()" aria-label="Switch language">
+          <span class="lang-flag" id="lang-flag">🇬🇧</span>
+          <span class="lang-label" id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+    <div class="footer-copy" data-i18n="footer.copy">
       © 2025 Muhammad Novi Yanuar · Dibuat dengan ❤️ di Tenggarong
     </div>
     <div class="footer-socials">
@@ -829,18 +954,125 @@
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   </div>
 </div>
-  <script src="js/main.js"></script>
+<!-- ══ TERMINAL EASTER EGG ══ -->
+<button class="terminal-fab" id="terminal-fab" title="Open Terminal" onclick="terminalOpen()" style="display:none!important">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+</button>
+<div class="terminal-overlay" id="terminal-overlay" onclick="if(event.target===this)terminalClose()">
+  <div class="terminal-window" id="terminal-window">
+    <div class="terminal-bar">
+      <div class="terminal-dots"><span class="td td-red" onclick="terminalClose()"></span><span class="td td-yellow" onclick="terminalMin()"></span><span class="td td-green" onclick="terminalClose()"></span></div>
+      <div class="terminal-title">mny@portfolio:~</div>
+      <div style="width:52px"></div>
+    </div>
+    <div class="terminal-output" id="terminal-output"></div>
+    <div class="terminal-input-row">
+      <span class="terminal-prompt">mny@portfolio:~$&nbsp;</span>
+      <input class="terminal-input" id="terminal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ketik 'help' untuk mulai..."/>
+    </div>
+  </div>
+</div>
 
 
 <!-- SCROLL TO TOP -->
-<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-    <path d="M18 15l-6-6-6 6"/>
-  </svg>
-</button>
 
-<!-- ADMIN BUTTON -->
-<button class="admin-btn" id="admin-toggle-btn" onclick="toggleAdmin()">🔒 Admin</button>
+
+<!-- ══ SETTINGS PANEL ══ -->
+<div class="settings-fab-wrap" id="settings-fab-wrap">
+
+  <!-- Panel item: Easter Egg (Konami Shield) — hidden until unlocked -->
+  <div class="sfab-item" id="sfab-marvel" style="--i:5;display:none">
+    <span class="sfab-label">🛡️ Marvel</span>
+    <button class="sfab-btn sfab-marvel-btn" id="sfab-btn-marvel" onclick="showMarvelEasterEgg()" title="Easter Egg">
+      <svg width="18" height="18" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#B22234"/>
+        <circle cx="50" cy="50" r="36" fill="white"/>
+        <circle cx="50" cy="50" r="24" fill="#3C3B6E"/>
+        <circle cx="50" cy="50" r="12" fill="white"/>
+        <!-- Star -->
+        <polygon points="50,38 53,46 62,46 55,52 58,61 50,55 42,61 45,52 38,46 47,46" fill="#3C3B6E"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Panel item: Spiderman — hidden until unlocked -->
+  <div class="sfab-item" id="sfab-spiderman" style="--i:6;display:none">
+    <span class="sfab-label">🕷️ Spiderman</span>
+    <button class="sfab-btn" id="sfab-btn-spiderman" onclick="showSpidermanEgg()" title="Spiderman Secret" style="background:linear-gradient(135deg,#8B0000,#cc0000);border-color:rgba(204,0,0,0.4);">
+      🕷️
+    </button>
+  </div>
+
+  <!-- Panel item: Avengers Video — hidden until unlocked -->
+  <div class="sfab-item" id="sfab-avengers" style="--i:7;display:none">
+    <span class="sfab-label">⚡ Avengers</span>
+    <button class="sfab-btn" id="sfab-btn-avengers" onclick="showAvengersEgg()" title="Avengers Secret"
+      style="background:linear-gradient(135deg,#1E3A8A,#B22234);border-color:rgba(178,34,52,0.4);">
+      ⚡
+    </button>
+  </div>
+
+  <!-- Panel item: Musik -->
+  <div class="sfab-item" id="sfab-musik" style="--i:4">
+    <span class="sfab-label">Musik</span>
+    <button class="sfab-btn" id="sfab-btn-musik" onclick="sfabToggleMusik()" title="Musik">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Panel item: Admin -->
+  <div class="sfab-item" id="sfab-admin" style="--i:3">
+    <span class="sfab-label">Admin</span>
+    <button class="sfab-btn" id="sfab-btn-admin" onclick="toggleAdmin()" title="Admin">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Panel item: CLI -->
+  <div class="sfab-item" id="sfab-cli" style="--i:2">
+    <span class="sfab-label">Terminal</span>
+    <button class="sfab-btn" onclick="terminalOpen()" title="Terminal CLI">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Panel item: Scroll to Top -->
+  <div class="sfab-item" id="sfab-top" style="--i:0.5">
+    <span class="sfab-label">Ke Atas</span>
+    <button class="sfab-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Panel item: Bahasa -->
+  <div class="sfab-item" id="sfab-lang" style="--i:1">
+    <span class="sfab-label" id="sfab-lang-label">Bahasa</span>
+    <button class="sfab-btn" onclick="toggleLang(); sfabUpdateLang()" title="Ganti Bahasa">
+      <span id="sfab-lang-flag" style="font-size:1.1rem">🇬🇧</span>
+    </button>
+  </div>
+
+  <!-- Tombol utama ⚙️ -->
+  <button class="sfab-main" id="sfab-main" onclick="sfabToggle()" title="Pengaturan">
+    <svg class="sfab-icon-gear" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+    </svg>
+    <svg class="sfab-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+
+</div>
+
+<!-- ADMIN BUTTON (hidden, now inside settings) -->
+<button class="admin-btn" id="admin-toggle-btn" onclick="toggleAdmin()" style="display:none!important">🔒 Admin</button>
 
 <!-- LOGIN MODAL -->
 <div class="login-modal" id="login-modal">
@@ -853,6 +1085,88 @@
     <button class="login-submit" onclick="submitLogin()">Masuk</button>
   </div>
 </div>
+
+<script>
+/* ── GUESTBOOK ── */
+(function(){
+  const KEY='mny_guestbook_v1';
+  let mood='👋';
+  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
+  function save(e){localStorage.setItem(KEY,JSON.stringify(e))}
+  function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function initials(n){return n.trim().split(' ').slice(0,2).map(w=>w[0]?.toUpperCase()||'').join('')}
+  function fmt(ts){return new Date(ts).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+
+  document.querySelectorAll('.gb-emoji-opt').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.gb-emoji-opt').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected'); mood=el.dataset.val;
+    });
+  });
+
+  window.gbUpdateChar=function(){
+    const v=document.getElementById('gb-pesan').value.length;
+    document.getElementById('gb-char-count').textContent=v+' / 240';
+  };
+
+  window.gbSubmit=function(){
+    const nama=document.getElementById('gb-nama').value.trim();
+    const asal=document.getElementById('gb-asal').value.trim();
+    const pesan=document.getElementById('gb-pesan').value.trim();
+    const ni=document.getElementById('gb-nama'), pi=document.getElementById('gb-pesan');
+    ni.style.borderColor=!nama?'#c0392b':''; pi.style.borderColor=!pesan?'#c0392b':'';
+    if(!nama||!pesan)return;
+    ni.style.borderColor=''; pi.style.borderColor='';
+    const entries=get(); entries.push({nama,asal,pesan,mood,ts:Date.now()}); save(entries);
+    document.getElementById('gb-nama').value='';
+    document.getElementById('gb-asal').value='';
+    document.getElementById('gb-pesan').value='';
+    document.getElementById('gb-char-count').textContent='0 / 240';
+    document.querySelectorAll('.gb-emoji-opt').forEach(x=>x.classList.remove('selected'));
+    document.querySelector('.gb-emoji-opt[data-val="👋"]').classList.add('selected'); mood='👋';
+    const t=document.getElementById('gb-toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800);
+    gbRender();
+  };
+
+  window.gbDelEntry=function(i){
+    const e=get(); e.splice(i,1); save(e); gbRender();
+  };
+
+  window.gbClearAll=function(){
+    if(!get().length)return;
+    if(confirm('Hapus semua pesan guestbook?')){save([]);gbRender();}
+  };
+
+  window.gbRender=function(){
+    const entries=get();
+    const list=document.getElementById('gb-list');
+    const countEl=document.getElementById('gb-count');
+    if(!list||!countEl)return;
+    countEl.textContent=entries.length+' pesan';
+    if(!entries.length){
+      list.innerHTML='<div class="gb-empty">Belum ada pesan. Jadilah yang pertama! 💬</div>'; return;
+    }
+    list.innerHTML=entries.slice().reverse().map((e,ri)=>{
+      const i=entries.length-1-ri;
+      return`<div class="gb-entry animate-in visible">
+        <div class="gb-entry-top">
+          <div class="gb-avatar">${esc(initials(e.nama||'?'))}</div>
+          <div class="gb-meta">
+            <div class="gb-entry-name">${esc(e.nama)}</div>
+            <div class="gb-entry-info">${esc(e.asal||'Pengunjung')} · ${fmt(e.ts)}</div>
+          </div>
+          <div class="gb-entry-mood">${e.mood}</div>
+        </div>
+        <div class="gb-entry-msg">${esc(e.pesan)}</div>
+        <button class="gb-del-btn" onclick="gbDelEntry(${i})" title="Hapus">✕</button>
+      </div>`;
+    }).join('');
+  };
+
+  document.addEventListener('DOMContentLoaded', gbRender);
+  gbRender();
+})();
+</script>
 
 <script>
 
@@ -875,5 +1189,343 @@ function submitForm() {
 }
 
 </script>
+
+<!-- ══ MARVEL EASTER EGG OVERLAY ══ -->
+<div class="marvel-overlay" id="marvel-overlay" onclick="closeMarvelEgg()">
+  <div class="marvel-box" onclick="event.stopPropagation()">
+    <button class="marvel-close" onclick="closeMarvelEgg()">✕</button>
+
+    <!-- Shield SVG Animation -->
+    <div class="shield-wrap">
+      <svg class="cap-shield" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring merah -->
+        <circle cx="100" cy="100" r="96" fill="#B22234" stroke="#8B0000" stroke-width="2"/>
+        <!-- Ring putih -->
+        <circle cx="100" cy="100" r="72" fill="white" stroke="#ddd" stroke-width="1"/>
+        <!-- Ring biru -->
+        <circle cx="100" cy="100" r="48" fill="#3C3B6E" stroke="#2a2a5e" stroke-width="1"/>
+        <!-- Center putih -->
+        <circle cx="100" cy="100" r="24" fill="white"/>
+        <!-- Star -->
+        <polygon points="100,80 106,94 122,94 110,104 115,118 100,109 85,118 90,104 78,94 94,94"
+          fill="#3C3B6E"/>
+        <!-- Shine overlay -->
+        <ellipse cx="75" cy="70" rx="22" ry="14" fill="white" opacity="0.12" transform="rotate(-30 75 70)"/>
+      </svg>
+      <!-- Ring orbit -->
+      <div class="shield-ring ring1"></div>
+      <div class="shield-ring ring2"></div>
+    </div>
+
+    <!-- Avengers Characters Row -->
+    <div class="avengers-chars">
+      <!-- Iron Man -->
+      <div class="av-char av-ironman" title="Iron Man">
+        <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <rect x="14" y="34" width="32" height="34" rx="6" fill="#B22234"/>
+          <rect x="18" y="34" width="24" height="22" rx="4" fill="#c0392b"/>
+          <!-- Chest arc reactor -->
+          <circle cx="30" cy="46" r="6" fill="#1a1a2e"/>
+          <circle cx="30" cy="46" r="4" fill="#00d4ff" opacity=".9"/>
+          <circle cx="30" cy="46" r="2" fill="white"/>
+          <!-- Arms -->
+          <rect x="4" y="34" width="10" height="22" rx="4" fill="#B22234"/>
+          <rect x="46" y="34" width="10" height="22" rx="4" fill="#B22234"/>
+          <!-- Legs -->
+          <rect x="15" y="62" width="12" height="16" rx="4" fill="#8B0000"/>
+          <rect x="33" y="62" width="12" height="16" rx="4" fill="#8B0000"/>
+          <!-- Helmet -->
+          <ellipse cx="30" cy="22" rx="16" ry="16" fill="#B22234"/>
+          <ellipse cx="30" cy="22" rx="13" ry="13" fill="#c0392b"/>
+          <!-- Visor -->
+          <path d="M18,20 Q30,14 42,20 L40,26 Q30,20 20,26 Z" fill="#FFD700" opacity=".9"/>
+          <!-- Eye slits -->
+          <ellipse cx="23" cy="20" rx="4" ry="2.5" fill="#FFD700"/>
+          <ellipse cx="37" cy="20" rx="4" ry="2.5" fill="#FFD700"/>
+          <!-- Glow eyes -->
+          <ellipse cx="23" cy="20" rx="2.5" ry="1.5" fill="white" opacity=".7"/>
+          <ellipse cx="37" cy="20" rx="2.5" ry="1.5" fill="white" opacity=".7"/>
+        </svg>
+        <div class="av-name">Iron Man</div>
+      </div>
+
+      <!-- Captain America -->
+      <div class="av-char av-cap" title="Captain America">
+        <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <rect x="14" y="34" width="32" height="34" rx="6" fill="#1E3A8A"/>
+          <!-- Chest A -->
+          <polygon points="30,36 36,50 24,50" fill="none" stroke="white" stroke-width="1.5"/>
+          <line x1="25.5" y1="47" x2="34.5" y2="47" stroke="white" stroke-width="1.5"/>
+          <!-- Arms -->
+          <rect x="4" y="34" width="10" height="22" rx="4" fill="#1E3A8A"/>
+          <rect x="46" y="34" width="10" height="22" rx="4" fill="#1E3A8A"/>
+          <!-- Legs -->
+          <rect x="15" y="62" width="12" height="16" rx="4" fill="#1a327a"/>
+          <rect x="33" y="62" width="12" height="16" rx="4" fill="#1a327a"/>
+          <!-- Head -->
+          <ellipse cx="30" cy="22" rx="14" ry="15" fill="#f4c2a1"/>
+          <!-- Mask / Helmet -->
+          <path d="M16,18 Q30,8 44,18 L44,24 Q30,14 16,24 Z" fill="#1E3A8A"/>
+          <!-- Wings on helmet -->
+          <path d="M16,20 Q10,16 12,24 Q16,22 16,20Z" fill="white" opacity=".85"/>
+          <path d="M44,20 Q50,16 48,24 Q44,22 44,20Z" fill="white" opacity=".85"/>
+          <!-- Eyes -->
+          <ellipse cx="24" cy="22" rx="3" ry="2.5" fill="white"/>
+          <ellipse cx="36" cy="22" rx="3" ry="2.5" fill="white"/>
+          <circle cx="24" cy="22" r="1.5" fill="#1a1a2e"/>
+          <circle cx="36" cy="22" r="1.5" fill="#1a1a2e"/>
+          <!-- Mini shield on arm -->
+          <circle cx="7" cy="56" r="5" fill="#B22234"/>
+          <circle cx="7" cy="56" r="3.5" fill="white"/>
+          <circle cx="7" cy="56" r="2" fill="#1E3A8A"/>
+          <circle cx="7" cy="56" r="0.8" fill="white"/>
+        </svg>
+        <div class="av-name">Cap</div>
+      </div>
+
+      <!-- Thor -->
+      <div class="av-char av-thor" title="Thor">
+        <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <rect x="14" y="34" width="32" height="34" rx="6" fill="#4a4a6a"/>
+          <!-- Cape -->
+          <path d="M14,34 Q6,50 8,68 L14,68 Z" fill="#B22234" opacity=".9"/>
+          <path d="M46,34 Q54,50 52,68 L46,68 Z" fill="#B22234" opacity=".9"/>
+          <!-- Chest circles -->
+          <circle cx="22" cy="44" r="3" fill="#c0c0d0" opacity=".7"/>
+          <circle cx="38" cy="44" r="3" fill="#c0c0d0" opacity=".7"/>
+          <rect x="22" y="44" width="16" height="2" fill="#c0c0d0" opacity=".5"/>
+          <!-- Arms -->
+          <rect x="4" y="34" width="10" height="22" rx="4" fill="#4a4a6a"/>
+          <rect x="46" y="34" width="10" height="22" rx="4" fill="#4a4a6a"/>
+          <!-- Mjolnir -->
+          <rect x="50" y="24" width="12" height="10" rx="2" fill="#888" />
+          <rect x="55" y="34" width="2" height="12" fill="#aaa"/>
+          <!-- Legs -->
+          <rect x="15" y="62" width="12" height="16" rx="4" fill="#3a3a5a"/>
+          <rect x="33" y="62" width="12" height="16" rx="4" fill="#3a3a5a"/>
+          <!-- Head -->
+          <ellipse cx="30" cy="21" rx="14" ry="15" fill="#f4c2a1"/>
+          <!-- Helmet -->
+          <path d="M16,16 Q30,7 44,16 L44,20 Q30,11 16,20 Z" fill="#c0c0d0"/>
+          <!-- Helmet wings -->
+          <path d="M16,16 Q8,12 10,22 Q16,19 16,16Z" fill="#c8c8c8"/>
+          <path d="M44,16 Q52,12 50,22 Q44,19 44,16Z" fill="#c8c8c8"/>
+          <!-- Eyes -->
+          <ellipse cx="24" cy="21" rx="3" ry="2.5" fill="white"/>
+          <ellipse cx="36" cy="21" rx="3" ry="2.5" fill="white"/>
+          <circle cx="24" cy="21" r="1.5" fill="#1a1a2e"/>
+          <circle cx="36" cy="21" r="1.5" fill="#1a1a2e"/>
+          <!-- Hair blonde -->
+          <path d="M16,20 Q14,30 16,38" stroke="#FFD700" stroke-width="2.5" fill="none" opacity=".8"/>
+          <path d="M44,20 Q46,30 44,38" stroke="#FFD700" stroke-width="2.5" fill="none" opacity=".8"/>
+        </svg>
+        <div class="av-name">Thor</div>
+      </div>
+
+      <!-- Hulk -->
+      <div class="av-char av-hulk" title="Hulk">
+        <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body (big) -->
+          <rect x="10" y="34" width="40" height="34" rx="8" fill="#4a7c59"/>
+          <!-- Torn pants -->
+          <rect x="10" y="54" width="40" height="14" rx="4" fill="#6B4C8F" opacity=".8"/>
+          <!-- Muscle lines -->
+          <line x1="30" y1="36" x2="30" y2="52" stroke="#3a6a49" stroke-width="2"/>
+          <ellipse cx="22" cy="42" rx="7" ry="6" fill="#5a8c69" opacity=".6"/>
+          <ellipse cx="38" cy="42" rx="7" ry="6" fill="#5a8c69" opacity=".6"/>
+          <!-- Arms (thick) -->
+          <rect x="0" y="32" width="12" height="26" rx="5" fill="#4a7c59"/>
+          <rect x="48" y="32" width="12" height="26" rx="5" fill="#4a7c59"/>
+          <!-- Fists -->
+          <ellipse cx="6" cy="58" rx="6" ry="5" fill="#3a6a49"/>
+          <ellipse cx="54" cy="58" rx="6" ry="5" fill="#3a6a49"/>
+          <!-- Legs -->
+          <rect x="12" y="62" width="14" height="16" rx="5" fill="#6B4C8F" opacity=".85"/>
+          <rect x="34" y="62" width="14" height="16" rx="5" fill="#6B4C8F" opacity=".85"/>
+          <!-- Head (big) -->
+          <ellipse cx="30" cy="20" rx="18" ry="17" fill="#4a7c59"/>
+          <!-- Brow -->
+          <path d="M14,16 Q30,10 46,16" stroke="#3a6a49" stroke-width="3" fill="none"/>
+          <!-- Eyes (angry white) -->
+          <ellipse cx="22" cy="20" rx="5" ry="4" fill="white"/>
+          <ellipse cx="38" cy="20" rx="5" ry="4" fill="white"/>
+          <circle cx="22" cy="20" r="2.5" fill="#1a1a2e"/>
+          <circle cx="38" cy="20" r="2.5" fill="#1a1a2e"/>
+          <!-- Angry brows -->
+          <line x1="17" y1="14" x2="27" y2="17" stroke="#3a6a49" stroke-width="2.5"/>
+          <line x1="43" y1="14" x2="33" y2="17" stroke="#3a6a49" stroke-width="2.5"/>
+          <!-- Mouth -->
+          <path d="M22,28 Q30,33 38,28" stroke="#3a6a49" stroke-width="2" fill="none"/>
+          <!-- Hair black -->
+          <path d="M14,12 Q30,4 46,12" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+        </svg>
+        <div class="av-name">Hulk</div>
+      </div>
+
+      <!-- Black Widow -->
+      <div class="av-char av-widow" title="Black Widow">
+        <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <rect x="15" y="34" width="30" height="34" rx="6" fill="#1a1a1a"/>
+          <!-- Belt -->
+          <rect x="13" y="52" width="34" height="6" rx="3" fill="#333"/>
+          <circle cx="30" cy="55" r="3" fill="#888"/>
+          <!-- Hourglass symbol (Black Widow logo) -->
+          <path d="M25,40 L35,40 L32,47 L35,54 L25,54 L28,47 Z" fill="#B22234" opacity=".8"/>
+          <!-- Arms -->
+          <rect x="5" y="34" width="10" height="22" rx="4" fill="#1a1a1a"/>
+          <rect x="45" y="34" width="10" height="22" rx="4" fill="#1a1a1a"/>
+          <!-- Wrist gauntlets -->
+          <rect x="5" y="50" width="10" height="6" rx="2" fill="#333"/>
+          <rect x="45" y="50" width="10" height="6" rx="2" fill="#333"/>
+          <!-- Legs -->
+          <rect x="16" y="62" width="12" height="16" rx="4" fill="#111"/>
+          <rect x="32" y="62" width="12" height="16" rx="4" fill="#111"/>
+          <!-- Head -->
+          <ellipse cx="30" cy="21" rx="13" ry="14" fill="#f4c2a1"/>
+          <!-- Red hair -->
+          <path d="M17,15 Q30,6 43,15 L43,22 Q36,10 24,10 Q18,12 17,22 Z" fill="#8B0000"/>
+          <path d="M17,22 Q16,32 18,38" stroke="#8B0000" stroke-width="4" fill="none"/>
+          <path d="M43,22 Q44,32 42,38" stroke="#8B0000" stroke-width="4" fill="none"/>
+          <!-- Eyes -->
+          <ellipse cx="24" cy="22" rx="3" ry="2.5" fill="white"/>
+          <ellipse cx="36" cy="22" rx="3" ry="2.5" fill="white"/>
+          <circle cx="24" cy="22" r="1.5" fill="#1a6e3e"/>
+          <circle cx="36" cy="22" r="1.5" fill="#1a6e3e"/>
+        </svg>
+        <div class="av-name">Widow</div>
+      </div>
+    </div>
+
+    <!-- Marvel Wordmark -->
+    <div class="marvel-logo-text">
+      <span class="ml-m">M</span><span class="ml-a">A</span><span class="ml-r">R</span><span class="ml-v">V</span><span class="ml-e">E</span><span class="ml-l">L</span>
+    </div>
+
+    <div class="marvel-title">Easter Egg Ditemukan!</div>
+    <div class="marvel-quote">
+      "Whatever it takes."
+      <span class="marvel-quote-sub">— Tony Stark, Avengers: Endgame</span>
+    </div>
+    <div class="marvel-msg">
+      Kamu berhasil memasukkan <strong>Konami Code</strong> 🎮<br>
+      Ini bukti kamu punya selera detail yang tinggi — ciri khas dev sejati.<br><br>
+      <em>Wertyu890</em>
+    </div>
+    <div class="marvel-badge-row">
+      <span class="m-badge">🎮 Gamer</span>
+      <span class="m-badge">🔍 Detail Freak</span>
+      <span class="m-badge">⚡ Dev Sejati</span>
+    </div>
+    <button class="marvel-cta" onclick="closeMarvelEgg()">I'm always angry. — Banner</button>
+  </div>
+</div>
+
+<!-- SPIDERMAN SECRET OVERLAY -->
+<div id="spiderman-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;">
+  <div style="position:relative;max-width:860px;width:94%;background:#0d0d0d;border-radius:20px;overflow:hidden;box-shadow:0 0 60px rgba(200,0,0,0.5),0 0 120px rgba(200,0,0,0.2);border:1px solid rgba(200,0,0,0.3);">
+    <!-- Header -->
+    <div style="padding:16px 24px;background:linear-gradient(90deg,#8B0000,#cc0000);display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <!-- Spiderweb icon -->
+        <svg width="32" height="32" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="none" stroke="white" stroke-width="1.5" opacity=".4"/>
+          <circle cx="30" cy="30" r="18" fill="none" stroke="white" stroke-width="1.2" opacity=".4"/>
+          <circle cx="30" cy="30" r="9"  fill="none" stroke="white" stroke-width="1"   opacity=".4"/>
+          <line x1="30" y1="2"  x2="30" y2="58" stroke="white" stroke-width="1" opacity=".4"/>
+          <line x1="2"  y1="30" x2="58" y2="30" stroke="white" stroke-width="1" opacity=".4"/>
+          <line x1="9"  y1="9"  x2="51" y2="51" stroke="white" stroke-width="1" opacity=".4"/>
+          <line x1="51" y1="9"  x2="9"  y2="51" stroke="white" stroke-width="1" opacity=".4"/>
+        </svg>
+        <span style="color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.05em;">🕷️ EASTER EGG — SPIDERMAN SECRET</span>
+      </div>
+      <button onclick="closeSpidermanEgg()" style="background:rgba(255,255,255,0.15);border:none;color:white;font-size:1.4rem;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+    </div>
+    <!-- Video -->
+    <div style="position:relative;background:#000;">
+      <video id="spiderman-video" controls autoplay style="width:100%;max-height:70vh;display:block;outline:none;" src="assets/video/Spiderman 2.mp4">
+        Browser kamu tidak mendukung pemutaran video.
+      </video>
+    </div>
+    <!-- Footer -->
+    <div style="padding:14px 24px;background:#111;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span style="color:#ccc;font-size:.85rem;font-family:'DM Sans',sans-serif;">Kamu menemukan secret tersembunyi! 🎉</span>
+      <div style="display:flex;gap:8px;">
+        <span style="background:#8B0000;color:white;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.05em;">🕸️ Web-Slinger</span>
+        <span style="background:#333;color:#ccc;padding:4px 12px;border-radius:20px;font-size:.75rem;">Friendly Neighborhood</span>
+      </div>
+    </div>
+  </div>
+  <p style="color:rgba(255,255,255,0.4);font-size:.8rem;margin-top:16px;font-family:'DM Sans',sans-serif;">Tekan <kbd style="background:#333;padding:2px 7px;border-radius:4px;color:#fff;">ESC</kbd> untuk tutup</p>
+</div>
+
+<!-- AVENGERS SECRET OVERLAY -->
+<div id="avengers-video-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.94);align-items:center;justify-content:center;flex-direction:column;">
+  <div style="position:relative;max-width:860px;width:94%;background:#0a0e14;border-radius:20px;overflow:hidden;box-shadow:0 0 60px rgba(178,34,52,0.4),0 0 120px rgba(30,58,138,0.2);border:1px solid rgba(178,34,52,0.25);">
+    <!-- Header -->
+    <div style="padding:16px 24px;background:linear-gradient(90deg,#1E3A8A,#B22234);display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <!-- Avengers A logo kecil -->
+        <svg width="28" height="28" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="100,8 48,178 68,178 100,80" fill="#FBE9D0" opacity=".92"/>
+          <polygon points="100,8 152,178 132,178 100,80" fill="#FBE9D0" opacity=".92"/>
+          <polygon points="61,130 139,130 133,112 67,112" fill="#0a0e14"/>
+          <polygon points="65,126 135,126 130,114 70,114" fill="#FBE9D0" opacity=".85"/>
+        </svg>
+        <span style="color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;">⚡ AVENGERS SECRET UNLOCKED</span>
+      </div>
+      <button onclick="closeAvengersEgg()" style="background:rgba(255,255,255,0.12);border:none;color:white;font-size:1.3rem;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">✕</button>
+    </div>
+    <!-- Upload / Video area -->
+    <div style="position:relative;background:#000;" id="avengers-video-wrap">
+      <video id="avengers-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Spiderman.mp4">
+        Browser kamu tidak mendukung pemutaran video.
+      </video>
+    </div>
+    <!-- Footer -->
+    <div style="padding:13px 24px;background:#0d1117;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span style="color:#ccc;font-size:.82rem;font-family:'DM Sans',sans-serif;">🎖️ Kamu mengetik <strong>Avengers</strong> — easter egg terbuka!</span>
+      <div style="display:flex;gap:8px;">
+        <span style="background:linear-gradient(135deg,#1E3A8A,#B22234);color:white;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.05em;">⚡ Avenger</span>
+        <span style="background:#1a2030;color:#aaa;padding:4px 12px;border-radius:20px;font-size:.72rem;">Secret Keeper</span>
+      </div>
+    </div>
+  </div>
+  <p style="color:rgba(255,255,255,0.3);font-size:.78rem;margin-top:14px;font-family:'DM Sans',sans-serif;">Tekan <kbd style="background:#222;padding:2px 7px;border-radius:4px;color:#fff;">ESC</kbd> untuk tutup</p>
+</div>
+
+<!-- WERTYU890 SECRET OVERLAY -->
+<div id="wertyu890-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.95);align-items:center;justify-content:center;flex-direction:column;">
+  <div style="position:relative;max-width:860px;width:94%;background:#0a0e14;border-radius:20px;overflow:hidden;box-shadow:0 0 60px rgba(251,146,60,0.35),0 0 120px rgba(36,72,85,0.3);border:1px solid rgba(251,146,60,0.2);">
+    <!-- Header -->
+    <div style="padding:16px 24px;background:linear-gradient(90deg,#244855,#fb923c);display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.4rem;">🔐</span>
+        <span style="color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;">Superman DC</span>
+      </div>
+      <button onclick="closeWertyu890()" style="background:rgba(255,255,255,0.12);border:none;color:white;font-size:1.3rem;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">✕</button>
+    </div>
+    <!-- Video -->
+    <div style="position:relative;background:#000;" id="superman-video-wrap">
+      <video id="superman-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Spiderman 3.mp4">
+        Browser kamu tidak mendukung pemutaran video.
+      </video>
+    </div>
+    <!-- Footer -->
+    <div style="padding:13px 24px;background:#0d1117;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span style="color:#ccc;font-size:.82rem;font-family:'DM Sans',sans-serif;">🔐 Kamu mengetik <strong>wertyu890</strong> — level tertinggi terbuka!</span>
+      <div style="display:flex;gap:8px;">
+        <span style="background:linear-gradient(135deg,#244855,#fb923c);color:white;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.05em;">🔐 Classified</span>
+        <span style="background:#1a2030;color:#aaa;padding:4px 12px;border-radius:20px;font-size:.72rem;">MNY. Portfolio</span>
+      </div>
+    </div>
+  </div>
+  <p style="color:rgba(255,255,255,0.3);font-size:.78rem;margin-top:14px;font-family:'DM Sans',sans-serif;">Tekan <kbd style="background:#222;padding:2px 7px;border-radius:4px;color:#fff;">ESC</kbd> untuk tutup</p>
+</div>
+
+<script src="js/main.js"></script>
 </body>
 </html>
