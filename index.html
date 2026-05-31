@@ -1003,6 +1003,14 @@
     </button>
   </div>
 
+  <div class="sfab-item" id="sfab-theavengers" style="--i:8;display:none">
+    <span class="sfab-label">🎬 The Avengers</span>
+    <button class="sfab-btn" id="sfab-btn-theavengers" onclick="showTheAvengersEgg()" title="The Avengers Secret"
+      style="background:linear-gradient(135deg,#B22234,#3C3B6E);border-color:rgba(178,34,52,0.4);">
+      🎬
+    </button>
+  </div>
+
   <!-- Panel item: Avengers Video — hidden until unlocked -->
   <div class="sfab-item" id="sfab-avengers" style="--i:7;display:none">
     <span class="sfab-label">⚡ Avengers</span>
@@ -1413,7 +1421,7 @@ function submitForm() {
     <div class="marvel-msg">
       Kamu berhasil memasukkan <strong>Konami Code</strong> 🎮<br>
       Ini bukti kamu punya selera detail yang tinggi — ciri khas dev sejati.<br><br>
-      <em>Wertyu890</em>
+      <em>marvel</em>
     </div>
     <div class="marvel-badge-row">
       <span class="m-badge">🎮 Gamer</span>
@@ -1481,7 +1489,7 @@ function submitForm() {
     </div>
     <!-- Upload / Video area -->
     <div style="position:relative;background:#000;" id="avengers-video-wrap">
-      <video id="avengers-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Spiderman.mp4">
+      <video id="avengers-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Avengers.mp4">
         Browser kamu tidak mendukung pemutaran video.
       </video>
     </div>
@@ -1497,28 +1505,25 @@ function submitForm() {
   <p style="color:rgba(255,255,255,0.3);font-size:.78rem;margin-top:14px;font-family:'DM Sans',sans-serif;">Tekan <kbd style="background:#222;padding:2px 7px;border-radius:4px;color:#fff;">ESC</kbd> untuk tutup</p>
 </div>
 
-<!-- WERTYU890 SECRET OVERLAY -->
-<div id="wertyu890-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.95);align-items:center;justify-content:center;flex-direction:column;">
-  <div style="position:relative;max-width:860px;width:94%;background:#0a0e14;border-radius:20px;overflow:hidden;box-shadow:0 0 60px rgba(251,146,60,0.35),0 0 120px rgba(36,72,85,0.3);border:1px solid rgba(251,146,60,0.2);">
-    <!-- Header -->
-    <div style="padding:16px 24px;background:linear-gradient(90deg,#244855,#fb923c);display:flex;align-items:center;justify-content:space-between;">
+<!-- THE AVENGERS SECRET OVERLAY -->
+<div id="theavengers-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.94);align-items:center;justify-content:center;flex-direction:column;">
+  <div style="position:relative;max-width:860px;width:94%;background:#0a0e14;border-radius:20px;overflow:hidden;box-shadow:0 0 60px rgba(178,34,52,0.5),0 0 120px rgba(60,59,110,0.3);border:1px solid rgba(178,34,52,0.25);">
+    <div style="padding:16px 24px;background:linear-gradient(90deg,#3C3B6E,#B22234);display:flex;align-items:center;justify-content:space-between;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:1.4rem;">🔐</span>
-        <span style="color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;">Superman DC</span>
+        <span style="font-size:1.5rem;">🎬</span>
+        <span style="color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;">THE AVENGERS — SECRET UNLOCKED</span>
       </div>
-      <button onclick="closeWertyu890()" style="background:rgba(255,255,255,0.12);border:none;color:white;font-size:1.3rem;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">✕</button>
+      <button onclick="closeTheAvengersEgg()" style="background:rgba(255,255,255,0.12);border:none;color:white;font-size:1.3rem;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">✕</button>
     </div>
-    <!-- Video -->
-    <div style="position:relative;background:#000;" id="superman-video-wrap">
-      <video id="superman-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Spiderman 3.mp4">
+    <div style="position:relative;background:#000;">
+      <video id="theavengers-video" controls autoplay style="width:100%;max-height:68vh;display:block;outline:none;" src="assets/video/Marvel.mp4">
         Browser kamu tidak mendukung pemutaran video.
       </video>
     </div>
-    <!-- Footer -->
     <div style="padding:13px 24px;background:#0d1117;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <span style="color:#ccc;font-size:.82rem;font-family:'DM Sans',sans-serif;">🔐 Kamu mengetik <strong>wertyu890</strong> — level tertinggi terbuka!</span>
+      <span style="color:#ccc;font-size:.82rem;font-family:'DM Sans',sans-serif;">🎬 Kamu mengetik <strong>theavengers</strong> — easter egg terbuka!</span>
       <div style="display:flex;gap:8px;">
-        <span style="background:linear-gradient(135deg,#244855,#fb923c);color:white;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.05em;">🔐 Classified</span>
+        <span style="background:linear-gradient(135deg,#3C3B6E,#B22234);color:white;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:700;">🎬 The Avengers</span>
         <span style="background:#1a2030;color:#aaa;padding:4px 12px;border-radius:20px;font-size:.72rem;">MNY. Portfolio</span>
       </div>
     </div>

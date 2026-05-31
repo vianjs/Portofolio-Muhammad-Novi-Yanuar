@@ -1363,7 +1363,8 @@ function submitLogin() {
         ['secret',    '???'],
         ['spiderman', '🕷️ ???'],
         ['avengers',  '⚡ ???'],
-        ['wertyu890', '🔐 ???'],
+        ['theavengers','🎬 ???'],
+        ['marvel', '🔐 ???'],
         ['clear',     'Bersihkan terminal'],
         ['exit',      'Tutup terminal'],
       ];
@@ -1512,7 +1513,7 @@ function submitLogin() {
       }, 800);
     },
 
-    wertyu890() {
+    marvel() {
       blank();
       line('<span class="term-amber">╔══════════════════════════════════════╗</span>');
       line('<span class="term-amber">║</span>  <span style="color:#fb923c">🔐  W E R T Y U 8 9 0  —  C L A S S I F I E D</span>  <span class="term-amber">║</span>');
@@ -1525,13 +1526,13 @@ function submitLogin() {
       line('<span class="term-cyan">  "Those who know, know."</span>');
       line('<span class="term-dim">   — MNY.</span>');
       blank();
-      line('<span class="term-amber">  ► Membuka Wertyu890 Secret Video...</span>');
+      line('<span class="term-amber">  ► Membuka marvel Secret Video...</span>');
       blank();
       setTimeout(() => {
-        const ov = document.getElementById('wertyu890-overlay');
+        const ov = document.getElementById('marvel-overlay');
         if (ov) {
           ov.style.display = 'flex';
-          const vid = document.getElementById('wertyu890-video');
+          const vid = document.getElementById('marvel-video');
           if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
         }
       }, 800);
@@ -2330,7 +2331,8 @@ function submitLogin() {
         ['  ─────────────────────────────────────────', 'muted'],
         ['  spiderman    → 🕷️ ???',                          'muted'],
         ['  avengers     → ⚡ ???',                          'muted'],
-        ['  wertyu890    → 🔐 ???',                          'muted'],
+        ['  theavengers  → 🎬 ???',                          'muted'],
+        ['  marvel    → 🔐 ???',                          'muted'],
         ['  ─────────────────────────────────────────', 'muted'],
         ['  💡 Tip: gunakan ↑ ↓ untuk riwayat perintah', 'muted'],
         ['', ''],
@@ -2492,26 +2494,41 @@ function submitLogin() {
       ];
     },
 
-    wertyu890() {
+    theavengers() {
       setTimeout(() => {
-        const ov = document.getElementById('wertyu890-overlay');
-        if (ov) {
-          ov.style.display = 'flex';
-          const vid = document.getElementById('wertyu890-video');
-          if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
-        }
+        if (typeof showTheAvengersEgg === 'function') showTheAvengersEgg();
       }, 600);
       return [
         ['', ''],
         ['  ╔══════════════════════════════════════╗', 'accent'],
-        ['  ║  🔐  WERTYU890 — CLASSIFIED          ║', 'accent'],
+        ['  ║  🎬  THE AVENGERS — UNLOCKED         ║', 'accent'],
+        ['  ╚══════════════════════════════════════╝', 'accent'],
+        ['', ''],
+        ['  ✓ Secret video unlocked!', 'success'],
+        ['  "There was an idea... to bring together', 'muted'],
+        ['   a group of remarkable people."', 'muted'],
+        ['   — Nick Fury', 'muted'],
+        ['', ''],
+        ['  ► Membuka The Avengers Secret Video...', 'accent'],
+        ['', ''],
+      ];
+    },
+
+    marvel() {
+      setTimeout(() => {
+        if (typeof showMarvelEasterEgg === 'function') showMarvelEasterEgg();
+      }, 600);
+      return [
+        ['', ''],
+        ['  ╔══════════════════════════════════════╗', 'accent'],
+        ['  ║  🔐  MARVEL — CLASSIFIED             ║', 'accent'],
         ['  ╚══════════════════════════════════════╝', 'accent'],
         ['', ''],
         ['  ✓ Akses level tertinggi diberikan.', 'success'],
         ['  "Those who know, know."', 'muted'],
         ['   — MNY.', 'muted'],
         ['', ''],
-        ['  ► Membuka Wertyu890 Secret Video...', 'accent'],
+        ['  ► Membuka Marvel Secret Video...', 'accent'],
         ['', ''],
       ];
     },
@@ -2757,10 +2774,10 @@ function submitLogin() {
 
 // ══════════════════════════════════════
 //  SECRET WORD — MARVEL EASTER EGG
-//  Ketik "Wertyu890" di halaman untuk aktifkan
+//  Ketik "marvel" di halaman untuk aktifkan
 // ══════════════════════════════════════
 (function initKonamiCode() {
-  const SECRET = 'Wertyu890'; // ← ganti kata rahasia di sini
+  const SECRET = 'marvel'; // ← ganti kata rahasia di sini
   let secretBuffer = '';
   let konamiUnlocked = false;
 
@@ -3191,24 +3208,103 @@ function submitLogin() {
 })();
 
 // ══════════════════════════════════════
-//  WERTYU890 SECRET
+//  marvel SECRET
 // ══════════════════════════════════════
-window.closeWertyu890 = function () {
-  const ov = document.getElementById('wertyu890-overlay');
+window.closemarvel = function () {
+  const ov = document.getElementById('marvel-overlay');
   if (!ov) return;
   ov.style.display = 'none';
-  const vid = document.getElementById('wertyu890-video');
+  const vid = document.getElementById('marvel-video');
   if (vid) vid.pause();
 };
 
 document.addEventListener('click', (e) => {
-  const ov = document.getElementById('wertyu890-overlay');
-  if (e.target === ov) closeWertyu890();
+  const ov = document.getElementById('marvel-overlay');
+  if (e.target === ov) closemarvel();
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    const ov = document.getElementById('wertyu890-overlay');
-    if (ov && ov.style.display === 'flex') closeWertyu890();
+    const ov = document.getElementById('marvel-overlay');
+    if (ov && ov.style.display === 'flex') closemarvel();
   }
 });
+
+// ══════════════════════════════════════
+//  THE AVENGERS SECRET EASTER EGG
+//  Ketik "theavengers" di halaman → video overlay muncul
+// ══════════════════════════════════════
+(function initTheAvengersSecret() {
+  const SECRET = 'theavengers';
+  let buffer = '';
+  let unlocked = false;
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key.length !== 1) return;
+    buffer += e.key.toLowerCase();
+    if (buffer.length > SECRET.length) buffer = buffer.slice(-SECRET.length);
+    if (buffer === SECRET) {
+      buffer = '';
+      unlockTheAvengers();
+    }
+  });
+
+  function unlockTheAvengers() {
+    if (!unlocked) {
+      unlocked = true;
+      const fabItem = document.getElementById('sfab-theavengers');
+      if (fabItem) fabItem.style.display = '';
+
+      const toast = document.createElement('div');
+      toast.innerHTML = '🎬 <strong>The Avengers!</strong> Easter egg terbuka!';
+      toast.style.cssText = `
+        position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);
+        background:linear-gradient(135deg,#3C3B6E,#B22234);color:white;
+        padding:12px 24px;border-radius:30px;font-family:'DM Sans',sans-serif;
+        font-size:.9rem;z-index:99998;box-shadow:0 4px 20px rgba(178,34,52,0.5);
+        opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap;
+      `;
+      document.body.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+    showTheAvengersEgg();
+  }
+
+  window.showTheAvengersEgg = function () {
+    const ov = document.getElementById('theavengers-overlay');
+    if (!ov) return;
+    ov.style.display = 'flex';
+    const vid = document.getElementById('theavengers-video');
+    if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+  };
+
+  window.closeTheAvengersEgg = function () {
+    const ov = document.getElementById('theavengers-overlay');
+    if (!ov) return;
+    ov.style.display = 'none';
+    const vid = document.getElementById('theavengers-video');
+    if (vid) vid.pause();
+  };
+
+  document.addEventListener('click', (e) => {
+    const ov = document.getElementById('theavengers-overlay');
+    if (e.target === ov) closeTheAvengersEgg();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const ov = document.getElementById('theavengers-overlay');
+      if (ov && ov.style.display === 'flex') closeTheAvengersEgg();
+    }
+  });
+
+})();
